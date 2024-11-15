@@ -1,20 +1,186 @@
+### Comprehensive Guide: Deploying a Staging Site Using Docker
+This guide outlines the process to create a staging site from a live WordPress site using Docker. The staging site will reside on the same server as the live site, and this document assumes a typical WordPress folder structure. Adjustments are noted where required.
 
-`# Chọn base image
+***
+## Overview
+### Purpose
+To simplify migration and duplication processes by containerizing the staging site.
+
+### Assumptions
+* Live site is located in `/var/www/html/`.
+* Staging site will be located in `/var/www/staging/`.
+* Live and staging site databases use **MariaDB**.
+* The server environment is Linux-based.
+
+***
+
+## Preparation
+### Step 1: Gather Server Information
+Ensure you have the following information about the live site:
+* ![image](https://github.com/user-attachments/assets/b8ef0082-fd51-44d8-a8fe-17c5e419d1d6)
+
+### Step 2: Ensure Docker and Docker Compose Are Installed
+Run the following commands on your server:
+* `sudo apt update`
+* `sudo apt install -y docker.io docker-compose`
+* `docker --version`
+* `docker-compose --version`
+
+***
+## Implementation
+### Step 3: Set Up the Staging Site Folder
+1. Create the folder for the staging site:
+* `mkdir -p /var/www/staging/html`
+
+2. Copy files from the live site:
+* `rsync -avz /var/www/html/ /var/www/staging/html/`
+
+3. Confirm that the files are successfully copied:
+* `ls -l /var/www/staging/html/`
+
+***
+### Step 4: Create Docker Files
+1. **Create** Dockerfile
+Navigate to the staging directory and create the Dockerfile:
+* `cd /var/www/staging/`
+* `nano Dockerfile`
+
+Add the following content:
+<pre>
 FROM php:7.4-apache
 
-# Cài đặt các dependencies và PHP extensions
+# Install necessary PHP extensions
 RUN apt-get update && apt-get install -y \
-    libpng-dev libjpeg-dev libfreetype6-dev && \
-    docker-php-ext-configure gd --with-freetype --with-jpeg && \
-    docker-php-ext-install gd mysqli pdo pdo_mysql
+    libpng-dev libjpeg-dev libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd mysqli
 
-# Sao chép mã nguồn từ thư mục hiện tại vào trong container
-COPY ./data /var/www/html
+# Copy WordPress files
+COPY html/ /var/www/html/
 
-# Cấp quyền cho các thư mục và file
-RUN chown -R www-data:www-data /var/www/html && \
-    chmod -R 755 /var/www/html
+# Set permissions
+RUN chown -R www-data:www-data /var/www/html \
+    && chmod -R 755 /var/www/html
 
-# Mở port 80 để có thể truy cập từ bên ngoài
-EXPOSE 80
-`
+# Enable Apache rewrite module
+RUN a2enmod rewrite
+</pre>
+
+Save and exit: `Ctrl + O, Enter, Ctrl + X.`
+
+2. **Create** `docker-compose.yml`
+Create the `docker-compose.yml` file: 
+* `nano docker-compose.yml`
+
+Add the following content:
+<pre>
+version: '3.8'
+
+services:
+  wordpress:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/var/www/html
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: staging_user
+      WORDPRESS_DB_PASSWORD: staging_password
+      WORDPRESS_DB_NAME: staging_db
+
+  db:
+    image: mariadb:10.3
+    container_name: staging_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: staging_db
+      MYSQL_USER: staging_user
+      MYSQL_PASSWORD: staging_password
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
+</pre>
+
+Save and exit: `Ctrl + O, Enter, Ctrl + X.`
+
+***
+
+### Step 5: Handle the Database
+**1. Export Live Site Database**
+Run the following command to export the database:
+* `mysqldump -u live_user -p live_db > /var/www/staging/live_db.sql`
+
+**2. Import Database into the Staging Environment**
+After starting the containers (Step 6), import the database:
+* `docker exec -i staging_db mysql -u staging_user -p staging_db < /var/www/staging/live_db.sql`
+
+***
+
+### Step 6: Start the Staging Site
+**1. Build and Start Containers**
+From the staging directory:
+* `cd /var/www/staging/`
+* `docker-compose up -d --build`
+
+**2. Verify Containers Are Running**
+Check the status:
+* `docker ps`
+
+***
+
+### Step 7: Update WordPress Configuration
+1. **Edit** `wp-config.php`
+Open the `wp-config.php` file in the staging directory:
+* `nano /var/www/staging/html/wp-config.php`
+
+Update the database connection details:
+<pre>
+define('DB_NAME', 'staging_db');
+define('DB_USER', 'staging_user');
+define('DB_PASSWORD', 'staging_password');
+define('DB_HOST', 'db');
+</pre>
+**2. Save and Exit**
+Save changes: Ctrl + O, Enter, Ctrl + X.
+
+***
+
+### Step 8: Access the Staging Site
+
+1. Open your browser and navigate to:
+* `http://<your-server-ip>:8080`
+
+2. Log in to WordPress Admin:
+* `http://<your-server-ip>:8080/wp-admin`
+
+***
+
+***
+
+## Key Notes for Clients
+1. Replace placeholders in the guide:
+* `<your-server-ip>`: Your server’s IP address.
+* `live_user, live_db, etc.`: Actual live site credentials.
+* `staging_user, staging_db, etc.`: New staging credentials.
+
+2. Files Created:
+
+* `Dockerfile` and `docker-compose.yml` are located in `/var/www/staging/`.
+
+3. Staging site is accessible only through the specified port (e.g., 8080).
+
+***
+
+### Additional Steps (Optional)
+Configure a domain (e.g., `staging.example.com`) with a reverse proxy for easier access.
+Automate updates between live and staging with a cron job for `rsync`.
+This guide is tailored for WordPress and can be extended to other applications.
+
+
+
