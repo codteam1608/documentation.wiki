@@ -34,7 +34,7 @@ Run the following commands on your server:
 * `mkdir -p /var/www/staging/html`
 
 2. Copy files from the live site:
-* `rsync -avz /var/www/html/ /var/www/staging/html/`
+* `rsync -avz --partial --compress /var/www/html/ /var/www/staging/html/`
 
 3. Confirm that the files are successfully copied:
 * `ls -l /var/www/staging/html/`
@@ -88,19 +88,19 @@ services:
       - ./html:/var/www/html
     environment:
       WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_USER: staging_user
-      WORDPRESS_DB_PASSWORD: staging_password
-      WORDPRESS_DB_NAME: staging_db
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: ${DB_NAME}
 
   db:
     image: mariadb:10.3
     container_name: staging_db
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: root_password
-      MYSQL_DATABASE: staging_db
-      MYSQL_USER: staging_user
-      MYSQL_PASSWORD: staging_password
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
       - db_data:/var/lib/mysql
 
