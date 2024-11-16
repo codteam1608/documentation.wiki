@@ -197,8 +197,21 @@ Configure a domain (e.g., `staging.example.com`) with a reverse proxy for easier
 Automate updates between live and staging with a cron job for `rsync`.
 This guide is tailored for WordPress and can be extended to other applications.
 
+***
+
+### Troubleshooting Docker, Nginx, and SSL Configuration Errors
+* **1. Docker Errors:**
+When to Encounter: When containers fail to start or encounter errors while running.
+How to Use: Use docker ps to check container status, and docker logs `<container_id>` to view detailed logs.
+* **2. Nginx Configuration Errors:**
+When to Encounter: When Nginx fails to start or does not function as expected after configuration.
+How to Use: Run `sudo nginx -t` to check configuration syntax, and `sudo systemctl restart nginx` to restart Nginx.
+* **3. Certbot SSL Errors:**
+When to Encounter: When SSL certificates fail to renew or when issues occur during installation.
+How to Use: Use `sudo certbot renew --dry-run` to check the ability to renew certificates.
 
 
+***
 
 ## **About the Author**
 
