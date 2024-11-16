@@ -4,7 +4,8 @@ This guide outlines the process to create a staging site from a live WordPress s
 ***
 ## Overview
 ### Purpose
-To simplify migration and duplication processes by containerizing the staging site.
+* Simplify migration and duplication processes.
+* Provide a controlled environment to test updates or changes before applying them to the live site.
 
 ### Assumptions
 * Live site is located in `/var/www/html/`.
@@ -110,8 +111,21 @@ volumes:
 Save and exit: `Ctrl + O, Enter, Ctrl + X.`
 
 ***
+### Step 5: Secure Sensitive Information
+1. Create a `.env` file in the staging directory:
+* `nano .env`
+Add the following variables:
+<pre>
+DB_ROOT_PASSWORD=root_password
+DB_NAME=staging_db
+DB_USER=staging_user
+DB_PASSWORD=staging_password
+</pre>
+2. Update `.gitignore` to exclude `.env`:
+`echo ".env" >> .gitignore`
 
-### Step 5: Handle the Database
+***
+### Step 6: Handle the Database
 **1. Export Live Site Database**
 Run the following command to export the database:
 * `mysqldump -u live_user -p live_db > /var/www/staging/live_db.sql`
@@ -122,7 +136,7 @@ After starting the containers (Step 6), import the database:
 
 ***
 
-### Step 6: Start the Staging Site
+### Step 7: Start the Staging Site
 **1. Build and Start Containers**
 From the staging directory:
 * `cd /var/www/staging/`
@@ -134,7 +148,7 @@ Check the status:
 
 ***
 
-### Step 7: Update WordPress Configuration
+### Step 8: Update WordPress Configuration
 1. **Edit** `wp-config.php`
 Open the `wp-config.php` file in the staging directory:
 * `nano /var/www/staging/html/wp-config.php`
@@ -151,7 +165,7 @@ Save changes: Ctrl + O, Enter, Ctrl + X.
 
 ***
 
-### Step 8: Access the Staging Site
+### Step 9: Access the Staging Site
 
 1. Open your browser and navigate to:
 * `http://<your-server-ip>:8080`
