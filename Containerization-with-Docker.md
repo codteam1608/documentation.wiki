@@ -174,7 +174,8 @@ Save changes: Ctrl + O, Enter, Ctrl + X.
 * `http://<your-server-ip>:8080/wp-admin`
 
 ***
-
+Step 10: Reverse Proxy with Nginx and HTTPS Configuration
+Refer to the guide: [https://github.com/codteam1608/documentation/wiki/Reverse-Proxy-with-Nginx-and-HTTPS-Configuration](https://github.com/codteam1608/documentation/wiki/Reverse-Proxy-with-Nginx-and-HTTPS-Configuration)
 ***
 
 ## Key Notes for Clients
