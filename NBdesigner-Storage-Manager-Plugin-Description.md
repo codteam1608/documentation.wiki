@@ -106,18 +106,6 @@ Archive old files to S3:
 
 ## 4. Settings
 
-Manage:
-- Archive rules
-- Cleanup retention periods
-- Automation schedules
-- Email reports
-- S3 connection
-- Storage alerts
-
-## 4. Settings
-
-## 4. Settings
-
 The plugin provides flexible configuration for:
 
 | Module | Features |
