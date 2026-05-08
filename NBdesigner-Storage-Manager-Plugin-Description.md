@@ -1,4 +1,4 @@
-# NBdesigner Storage Manager
+# NBdesigner Storage Manager Plugin
 
 A standalone WordPress plugin that automatically manages NBdesigner storage.
 
