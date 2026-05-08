@@ -113,50 +113,60 @@ Manage:
 - Email reports
 - S3 connection
 - Storage alerts
-┌─────────────────────────────────────────────────────┐
-│  SETTINGS                                            │
-├─────────────────────────────────────────────────────┤
-│                                                      │
-│  ARCHIVE SETTINGS                                    │
-│  ┌──────────────────────────────────────────────┐   │
-│  │ Archive orders older than: [6] months        │   │
-│  │ Archive order status:                        │   │
-│  │   ✅ Completed                               │   │
-│  │   ☐  Processing                             │   │
-│  └──────────────────────────────────────────────┘   │
-│                                                      │
-│  CLEANUP SETTINGS                                    │
-│  ┌──────────────────────────────────────────────┐   │
-│  │ Delete abandoned designs older than: [7] days│   │
-│  │ Keep temp files from last: [30] days         │   │
-│  └──────────────────────────────────────────────┘   │
-│                                                      │
-│  AUTOMATION                                          │
-│  ┌──────────────────────────────────────────────┐   │
-│  │ Auto cleanup: ✅ Daily at [03:00 AM]         │   │
-│  │ Auto archive: ✅ Weekly on [Sunday]          │   │
-│  │ Email report: ✅ Send to [admin@email.com]   │   │
-│  └──────────────────────────────────────────────┘   │
-│                                                      │
-│  S3 CONNECTION                                       │
-│  ┌──────────────────────────────────────────────┐   │
-│  │ Access Key:    [****************]            │   │
-│  │ Secret Key:    [****************]            │   │
-│  │ Bucket Name:   [your-bucket-name]            │   │
-│  │ Region:        [ap-northeast-1 ▼]            │   │
-│  │ Storage Class: [Standard-IA ▼]               │   │
-│  │                                              │   │
-│  │ [Test Connection]  Status: ✅ Connected      │   │
-│  └──────────────────────────────────────────────┘   │
-│                                                      │
-│  ALERTS                                              │
-│  ┌──────────────────────────────────────────────┐   │
-│  │ Alert when server storage exceeds: [80%]     │   │
-│  │ Alert email: [admin@email.com]               │   │
-│  └──────────────────────────────────────────────┘   │
-│                                                      │
-│  [💾 Save Settings]                                  │
-└─────────────────────────────────────────────────────┘
+# Settings
+
+## Archive Settings
+
+| Setting | Value |
+|---|---|
+| Archive orders older than | `6 months` |
+| Archive order status | ✅ Completed |
+|  | ☐ Processing |
+
+---
+
+## Cleanup Settings
+
+| Setting | Value |
+|---|---|
+| Delete abandoned designs older than | `7 days` |
+| Keep temp files from last | `30 days` |
+
+---
+
+## Automation
+
+| Task | Schedule |
+|---|---|
+| Auto cleanup | ✅ Daily at `03:00 AM` |
+| Auto archive | ✅ Weekly on `Sunday` |
+| Email report | ✅ Send to `admin@email.com` |
+
+---
+
+## S3 Connection
+
+| Setting | Value |
+|---|---|
+| Access Key | `****************` |
+| Secret Key | `****************` |
+| Bucket Name | `your-bucket-name` |
+| Region | `ap-northeast-1` |
+| Storage Class | `Standard-IA` |
+| Connection Status | ✅ Connected |
+
+### Actions
+- Test Connection
+- Save Settings
+
+---
+
+## Alerts
+
+| Setting | Value |
+|---|---|
+| Alert when server storage exceeds | `80%` |
+| Alert email | `admin@email.com` |
 ### Automation
 
 #### Auto Cleanup
