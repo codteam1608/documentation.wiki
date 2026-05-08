@@ -11,15 +11,24 @@ Provides a centralized dashboard to manage:
 
 ---
 
-# Storage Structure
 
-## HOT STORAGE (Server)
-Used for active and frequently accessed files.
+# Storage Structure — `/nbdesigner/designs/`
 
-- Admin Templates
-- Customer Saved Designs
-- Active Order Designs
-- Recent Order Designs (< X months)
+## DELETE
+
+Files that are no longer needed and can be safely removed.
+
+```text
+/nbdesigner/designs/
+├── Temporary backup files [_old]
+│   └── Auto-generated during editing, no longer used
+│
+├── Abandoned designs
+│   └── Customer started designing but never placed an order (> 7 days)
+│
+└── Failed/Cancelled Order Designs
+    ├── [session_id]
+    └── Failed/Cancelled [order_id]_[session_id]
 
 ## COLD STORAGE (S3 Archive)
 Used for long-term storage.
