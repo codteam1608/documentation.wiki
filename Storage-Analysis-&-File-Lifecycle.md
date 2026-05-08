@@ -234,11 +234,21 @@ Example:
 
 ---
 
-# Expected Benefits
+# Technical Notes
 
-- Reduce server storage usage
-- Lower hosting costs
-- Cleaner storage structure
-- Automated cleanup & archive workflow
-- Safer long-term storage management
-- Archived orders remain retrievable anytime
+NBdesigner storage is more complex than a normal media cleanup system because files may still be connected to:
+
+- customer saved designs
+- active/completed orders
+- reorder workflows
+- uploaded assets
+- temporary editing backups
+
+Some files may still be referenced by templates or old designs.
+
+Because of this, cleanup and archive logic must be implemented carefully to avoid:
+- broken designs
+- missing assets
+- failed reorder workflows
+
+The proposed solution focuses on safe cleanup rules, configurable retention periods, and reliable archive/retrieve workflows.
