@@ -116,16 +116,30 @@ Manage:
 
 ## 4. Settings
 
-| Section | Configuration |
+## 4. Settings
+
+The plugin provides flexible configuration for:
+
+| Module | Features |
 |---|---|
-| **Archive Settings** | Archive orders older than: `6 months`<br>Archive order status:<br>✅ Completed<br>☐ Processing |
-| **Cleanup Settings** | Delete abandoned designs older than: `7 days`<br>Keep temp files from last: `30 days` |
-| **Automation** | Auto cleanup: ✅ Daily at `03:00 AM`<br>Auto archive: ✅ Weekly on `Sunday`<br>Email report: ✅ Send to `admin@email.com` |
-| **Auto Cleanup Tasks** | - Remove temp files<br>- Delete abandoned designs<br>- Clear failed/cancelled orders |
-| **Auto Archive Tasks** | - Move old completed orders to S3<br>- Archive upload files<br>- Archive backup folders |
-| **S3 Connection** | Access Key: `****************`<br>Secret Key: `****************`<br>Bucket Name: `your-bucket-name`<br>Region: `ap-northeast-1`<br>Storage Class: `Standard-IA`<br>Status: ✅ Connected |
-| **Alerts** | Alert when server storage exceeds: `80%`<br>Alert email: `admin@email.com` |
-| **Actions** | `Test Connection` · `Save Settings` |
+| **Archive Rules** | Automatically move old completed orders to S3 storage after a configurable retention period |
+| **Cleanup Rules** | Automatically remove abandoned designs, temp files, and failed/cancelled order files |
+| **Automation** | Schedule automatic cleanup and archive tasks (daily / weekly) |
+| **S3 Storage** | Configure S3 bucket, region, storage class, and connection settings |
+| **Alerts & Reports** | Receive email notifications and storage usage alerts |
+| **Logs & Monitoring** | Track cleanup, archive, retrieve, and automation activities |
+
+### Automation Examples
+
+#### Auto Cleanup
+- Remove temp files
+- Delete abandoned designs
+- Clear failed/cancelled orders
+
+#### Auto Archive
+- Move old completed orders to S3
+- Archive upload files
+- Archive backup folders
 
 ## 5. Logs
 
