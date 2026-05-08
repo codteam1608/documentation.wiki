@@ -114,70 +114,18 @@ Manage:
 - S3 connection
 - Storage alerts
 
-### Archive Settings
+## 4. Settings
 
-| Setting | Value |
+| Section | Configuration |
 |---|---|
-| Archive orders older than | `6 months` |
-| Archive order status | ✅ Completed |
-|  | ☐ Processing |
-
----
-
-### Cleanup Settings
-
-| Setting | Value |
-|---|---|
-| Delete abandoned designs older than | `7 days` |
-| Keep temp files from last | `30 days` |
-
----
-
-### Automation
-
-| Task | Schedule |
-|---|---|
-| Auto cleanup | ✅ Daily at `03:00 AM` |
-| Auto archive | ✅ Weekly on `Sunday` |
-| Email report | ✅ Send to `admin@email.com` |
-
-#### Auto Cleanup
-Runs daily:
-- Remove temp files
-- Delete abandoned designs
-- Clear failed/cancelled orders
-
-#### Auto Archive
-Runs weekly:
-- Move old completed orders to S3
-- Archive upload files
-- Archive backup folders
-
----
-
-### S3 Connection
-
-| Setting | Value |
-|---|---|
-| Access Key | `****************` |
-| Secret Key | `****************` |
-| Bucket Name | `your-bucket-name` |
-| Region | `ap-northeast-1` |
-| Storage Class | `Standard-IA` |
-| Connection Status | ✅ Connected |
-
-### Actions
-- Test Connection
-- Save Settings
-
----
-
-### Alerts
-
-| Setting | Value |
-|---|---|
-| Alert when server storage exceeds | `80%` |
-| Alert email | `admin@email.com` |
+| **Archive Settings** | Archive orders older than: `6 months`<br>Archive order status:<br>✅ Completed<br>☐ Processing |
+| **Cleanup Settings** | Delete abandoned designs older than: `7 days`<br>Keep temp files from last: `30 days` |
+| **Automation** | Auto cleanup: ✅ Daily at `03:00 AM`<br>Auto archive: ✅ Weekly on `Sunday`<br>Email report: ✅ Send to `admin@email.com` |
+| **Auto Cleanup Tasks** | - Remove temp files<br>- Delete abandoned designs<br>- Clear failed/cancelled orders |
+| **Auto Archive Tasks** | - Move old completed orders to S3<br>- Archive upload files<br>- Archive backup folders |
+| **S3 Connection** | Access Key: `****************`<br>Secret Key: `****************`<br>Bucket Name: `your-bucket-name`<br>Region: `ap-northeast-1`<br>Storage Class: `Standard-IA`<br>Status: ✅ Connected |
+| **Alerts** | Alert when server storage exceeds: `80%`<br>Alert email: `admin@email.com` |
+| **Actions** | `Test Connection` · `Save Settings` |
 
 ## 5. Logs
 
