@@ -1,23 +1,50 @@
-# NBdesigner Storage Manager Plugin
+# NBdesigner Storage Manager
 
-A standalone WordPress plugin installed via WP Admin, fully independent from NBdesigner core.
+A standalone WordPress plugin for managing NBdesigner storage automatically.
 
-Provides a centralized dashboard to manage:
-- Storage overview
-- Cleanup tasks
-- S3 archive management
-- Automation schedules
-- Activity logs
+The plugin helps:
+- Reduce server storage usage
+- Clean unused design files
+- Archive old orders to S3
+- Keep active orders on fast-access storage
+- Restore archived files anytime when needed
+
+All features are managed from a single dashboard inside WP Admin.
+
+---
+
+# Dashboard Modules
+
+| Module | Purpose |
+|---|---|
+| **Overview** | Monitor server storage, archived files, and cleanup opportunities |
+| **Cleanup** | Remove temp files, abandoned designs, and failed/cancelled order files |
+| **Archive** | Move old completed orders and uploads to S3 cold storage |
+| **Retrieve** | Restore archived orders back from S3 when needed |
+| **Settings** | Configure retention rules, automation schedules, and S3 connection |
+| **Logs** | Track cleanup, archive, retrieve, and automation activities |
+
+---
+
+# Storage Lifecycle
+
+```text
+ACTIVE FILES
+     ↓
+RECENT FILES
+     ↓
+ARCHIVE TO S3
+     ↓
+RETRIEVE WHEN NEEDED
+     ↓
+AUTO RE-ARCHIVE
+```
 
 ---
 
 # Storage Structure
 
----
-
-# `/nbdesigner/designs/`
-
-## Storage Lifecycle
+## `/nbdesigner/designs/`
 
 | Action | Folder Type | Description |
 |---|---|---|
@@ -34,9 +61,7 @@ Provides a centralized dashboard to manage:
 
 ---
 
-# `/nbdesigner/uploads/`
-
-## Storage Lifecycle
+## `/nbdesigner/uploads/`
 
 | Action | Folder Type | Description |
 |---|---|---|
@@ -46,11 +71,11 @@ Provides a centralized dashboard to manage:
 
 ---
 
-# `/temp`
+## `/temp`
 
 Temporary uploaded images used during the design process.
 
-## Contains
+### Contains
 
 - Images uploaded by customers while designing
 - Example:
@@ -58,9 +83,7 @@ Temporary uploaded images used during the design process.
   - Card images
   - Custom uploaded assets
 
----
-
-## Problem
+### Problem
 
 It is difficult to determine whether an uploaded image is still being used in:
 - Existing templates
@@ -69,17 +92,140 @@ It is difficult to determine whether an uploaded image is still being used in:
 
 Deleting the wrong file could break existing designs.
 
----
-
-## Solution
+### Solution
 
 Use NBdesigner's built-in cleanup feature (already available in Admin Settings).
 
-### Cleanup Logic
-
-```text id="w1kzq7"
+```text
 Keep recent files
         ↓
 Delete old temp files
         ↓
 Based on configurable "keep last X days" rule
+```
+
+### Notes
+
+- No custom development required
+- Uses existing NBdesigner cleanup functionality
+- Safer than direct file detection/removal
+
+---
+
+# Cleanup Features
+
+## Automatic Cleanup Tasks
+
+- Remove temporary backup folders (`_old`)
+- Delete abandoned designs
+- Delete failed/cancelled order files
+- Clean old temp upload files
+
+## Safety Features
+
+- Preview before delete
+- Cleanup logs
+- Scan before cleanup
+- Keep backup if original file does not exist
+
+---
+
+# Archive Features
+
+## Archive Rules
+
+- Archive completed orders older than X months
+- Archive upload files from old orders
+- Archive backup folders for long-term storage
+
+## S3 Archive Features
+
+- S3 connection validation
+- Archive preview
+- Estimated storage cost
+- Archived files browser
+- Search archived orders
+
+---
+
+# Retrieve from S3
+
+Archived orders can be restored anytime.
+
+## Retrieve Flow
+
+```text
+Archive Tab
+    ↓
+Search Archived Order
+    ↓
+Click [Retrieve]
+    ↓
+Download from S3
+    ↓
+Files available on server instantly
+    ↓
+Auto archive again after X inactive days
+```
+
+---
+
+# Automation
+
+| Task | Schedule |
+|---|---|
+| Auto Cleanup | Daily |
+| Auto Archive | Weekly |
+| Email Reports | Optional |
+| Storage Alerts | Configurable |
+
+## Auto Cleanup
+
+Runs automatically to:
+- Remove temp files
+- Delete abandoned designs
+- Clean failed/cancelled order files
+
+## Auto Archive
+
+Runs automatically to:
+- Move old orders to S3
+- Archive uploads and backup files
+- Reduce server storage usage
+
+---
+
+# Settings
+
+| Section | Configuration |
+|---|---|
+| **Archive Rules** | Archive completed orders after configurable retention period |
+| **Cleanup Rules** | Define cleanup periods for abandoned/temp files |
+| **Automation** | Schedule automatic cleanup and archive tasks |
+| **S3 Storage** | Configure bucket, region, and storage class |
+| **Alerts & Reports** | Storage alerts and email notifications |
+| **Logs & Monitoring** | Activity tracking and exportable logs |
+
+---
+
+# Logs & Monitoring
+
+Track:
+- Cleanup history
+- Archive actions
+- Retrieve actions
+- Automation status
+- Storage savings
+
+Export logs to CSV when needed.
+
+---
+
+# Main Benefits
+
+- Lower hosting costs
+- Reduce server storage usage
+- Keep recent orders fast-accessible
+- Preserve old orders safely on S3
+- Fully automated storage lifecycle management
+- Easy restore for archived orders
