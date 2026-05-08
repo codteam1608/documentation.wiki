@@ -61,41 +61,30 @@ Uses existing NBdesigner cleanup rules:
 
 ---
 
-# Main Features
+# Dashboard & Management
 
-## Cleanup
-- Remove unused backup files
-- Delete abandoned designs
-- Clean failed/cancelled orders
+All features are managed from a single dashboard inside WP Admin.
 
-## Archive
-- Move old orders to S3
-- Reduce server storage usage
-- Keep orders retrievable anytime
+## Dashboard Modules
 
-## Retrieve
-Restore archived orders from S3 with one click.
-
-## Automation
-- Auto cleanup
-- Auto archive
-- Email reports
-- Storage alerts
+| Module | Purpose |
+|---|---|
+| Overview | Monitor storage usage and savings |
+| Cleanup | Remove unused and temporary files |
+| Archive | Move old orders/files to S3 |
+| Retrieve | Restore archived orders from S3 |
+| Settings | Configure retention and automation rules |
+| Logs | Track cleanup/archive activities |
 
 ---
 
-# Safety Features
+## Monitoring Features
 
-- Preview before delete
+- Storage usage overview
+- Estimated storage savings
+- Preview before delete/archive
 - Activity logs
-- Configurable retention rules
-- Archived files can be restored anytime
-
----
-
-# Main Benefits
-
-- Lower hosting costs
-- Reduce server storage usage
-- Fully automated storage management
-- Easy restore for archived orders
+- Automation status
+- Archived files browser
+- Search & retrieve archived orders
+- Email reports and alerts
