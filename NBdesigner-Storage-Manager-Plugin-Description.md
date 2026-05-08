@@ -1,4 +1,4 @@
-# Plugin Overview
+# Overview
 
 A standalone WordPress plugin that automatically manages NBdesigner storage.
 
