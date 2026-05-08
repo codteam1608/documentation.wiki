@@ -113,9 +113,8 @@ Manage:
 - Email reports
 - S3 connection
 - Storage alerts
-# Settings
 
-## Archive Settings
+### Archive Settings
 
 | Setting | Value |
 |---|---|
@@ -125,7 +124,7 @@ Manage:
 
 ---
 
-## Cleanup Settings
+### Cleanup Settings
 
 | Setting | Value |
 |---|---|
@@ -134,7 +133,7 @@ Manage:
 
 ---
 
-## Automation
+### Automation
 
 | Task | Schedule |
 |---|---|
@@ -142,9 +141,21 @@ Manage:
 | Auto archive | ✅ Weekly on `Sunday` |
 | Email report | ✅ Send to `admin@email.com` |
 
+#### Auto Cleanup
+Runs daily:
+- Remove temp files
+- Delete abandoned designs
+- Clear failed/cancelled orders
+
+#### Auto Archive
+Runs weekly:
+- Move old completed orders to S3
+- Archive upload files
+- Archive backup folders
+
 ---
 
-## S3 Connection
+### S3 Connection
 
 | Setting | Value |
 |---|---|
@@ -161,27 +172,12 @@ Manage:
 
 ---
 
-## Alerts
+### Alerts
 
 | Setting | Value |
 |---|---|
 | Alert when server storage exceeds | `80%` |
 | Alert email | `admin@email.com` |
-### Automation
-
-#### Auto Cleanup
-Runs daily:
-- Remove temp files
-- Delete abandoned designs
-- Clear failed/cancelled orders
-
-#### Auto Archive
-Runs weekly:
-- Move old completed orders to S3
-- Archive upload files
-- Archive backup folders
-
----
 
 ## 5. Logs
 
