@@ -1,5 +1,3 @@
-# Storage Analysis & File Lifecycle
-
 ## Overview
 
 This document explains the current NBdesigner storage structure and the proposed cleanup/archive strategy.
