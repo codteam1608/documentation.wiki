@@ -20,3 +20,22 @@ RECENT FILES
 ARCHIVE TO S3
     ↓
 RETRIEVE WHEN NEEDED
+
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Action | File Type
+-- | --
+🗑️ Delete | Temporary backup files (_old)
+🗑️ Delete | Abandoned designs
+🗑️ Delete | Failed/cancelled order designs
+✅ Keep on server | Admin templates
+✅ Keep on server | Customer saved designs
+✅ Keep on server | Active & recent order designs
+📦 Archive to S3 | Old completed order designs
+📦 Archive to S3 | Backup order folders
+
+</body></html><!--EndFragment-->
+</body>
+</html>
