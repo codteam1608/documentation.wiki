@@ -1,6 +1,5 @@
 # 01-business
 
-> Business Foundation  
 > Tài liệu nền tảng giúp Founder + Dev + AI hiểu:
 >
 > - Business đang vận hành như thế nào
@@ -37,17 +36,16 @@
 Đây là:
 
 ```text
-Distribution Operating System
-(Hệ thống vận hành phân phối)
+Hệ thống vận hành phân phối
 ```
 
 Mục tiêu chính:
 
 - Số hóa toàn bộ vận hành
-- Kiểm soát tồn kho realtime
-- Kiểm soát công nợ realtime
-- Quản lý batch & hạn sử dụng
-- Chuẩn hóa workflow kho
+- Kiểm soát tồn kho theo thời gian thực
+- Kiểm soát công nợ theo thời gian thực
+- Quản lý lô hàng & hạn sử dụng
+- Chuẩn hóa quy trình kho
 - Giảm thất thoát hàng hóa
 - Tăng tốc xử lý đơn hàng
 - Mở rộng mạng lưới đại lý
@@ -57,7 +55,7 @@ Mục tiêu chính:
 
 # 2. Thực trạng hiện tại
 
-## Workflow hiện tại
+## Quy trình hiện tại
 
 ```text
 Đại lý gọi điện
@@ -81,15 +79,15 @@ Tính công nợ bằng tay
 |---|---|
 | Quản lý bằng giấy | Dễ sai sót |
 | Không biết tồn kho realtime | Bán vượt tồn |
-| Không quản lý batch | Xuất sai lô |
+| Không quản lý lô hàng | Xuất sai lô |
 | Không kiểm soát hạn dùng | Hàng hết hạn |
 | Công nợ tính thủ công | Sai công nợ |
-| Kho nhớ bằng đầu | Khó scale |
+| Kho nhớ bằng đầu | Khó mở rộng |
 | Không có dữ liệu | Không phân tích được |
 
 ---
 
-# 4. Workflow mong muốn
+# 4. Quy trình mong muốn
 
 ## Sau khi có hệ thống
 
@@ -102,9 +100,9 @@ Kiểm tra tồn kho
 ↓
 Kiểm tra công nợ
 ↓
-Hệ thống gợi ý batch xuất
+Hệ thống gợi ý lô xuất
 ↓
-Generate picking task
+Tạo danh sách lấy hàng
 ↓
 Kho đi lấy hàng
 ↓
@@ -125,25 +123,25 @@ Tự cập nhật công nợ
 WordPress
 │
 ├── WooCommerce
-│   ├── Products
-│   ├── Orders
-│   ├── Customers
-│   ├── Pricing
-│   └── APIs
+│   ├── Sản phẩm
+│   ├── Đơn hàng
+│   ├── Khách hàng
+│   ├── Giá bán
+│   └── API hệ thống
 │
 ├── Plugin quản lý phân phối
-│   ├── Kho
-│   ├── Batch
-│   ├── FEFO
-│   ├── Công nợ
-│   ├── Picking
-│   ├── Delivery
-│   ├── Reports
-│   └── AI Assistant
+│   ├── Quản lý kho
+│   ├── Quản lý lô hàng
+│   ├── FEFO (xuất lô gần hết hạn trước)
+│   ├── Quản lý công nợ
+│   ├── Quy trình lấy hàng
+│   ├── Quy trình giao hàng
+│   ├── Báo cáo
+│   └── AI hỗ trợ vận hành
 │
 ├── Website công khai
 │
-└── Dealer Portal
+└── Cổng thông tin đại lý
 ```
 
 ---
@@ -152,11 +150,11 @@ WordPress
 
 | Thành phần | Vai trò |
 |---|---|
-| WordPress | Framework hệ thống |
+| WordPress | Nền tảng hệ thống |
 | WooCommerce | Quản lý sản phẩm & đơn hàng cơ bản |
 | Plugin custom | Toàn bộ nghiệp vụ phân phối |
-| Dealer Portal | Frontend dành cho đại lý |
-| Admin | Khu vực vận hành nội bộ |
+| Cổng đại lý | Giao diện dành cho đại lý |
+| Khu vực Admin | Vận hành nội bộ |
 
 ---
 
@@ -175,7 +173,7 @@ WordPress
 
 ---
 
-## B. Dealer Portal
+## B. Cổng thông tin đại lý
 
 ```text
 - Đăng nhập
@@ -190,13 +188,13 @@ WordPress
 
 ---
 
-## C. Internal Operations
+## C. Khu vực vận hành nội bộ
 
 ```text
 - Quản lý kho
 - Duyệt đơn
-- Picking
-- Delivery
+- Lấy hàng
+- Giao hàng
 - Công nợ
 - Báo cáo
 ```
@@ -207,13 +205,13 @@ WordPress
 
 Hệ thống phải:
 
-- Workflow rõ ràng
+- Quy trình rõ ràng
 - Dữ liệu rõ ràng
 - Có lịch sử thay đổi
 - Dễ kiểm tra
 - Dễ đào tạo
 - Dễ mở rộng
-- AI-friendly
+- Dễ tích hợp AI
 
 ---
 
@@ -239,14 +237,14 @@ Scale business
 
 # 📄 02-business-rules.md
 
-# BUSINESS RULES
+# LUẬT VẬN HÀNH HỆ THỐNG
 
 > Đây là các luật QUAN TRỌNG NHẤT của hệ thống.  
 > Dev không được build logic vi phạm các rule này.
 
 ---
 
-# 1. Inventory Rules
+# 1. Luật tồn kho
 
 ---
 
@@ -254,7 +252,7 @@ Scale business
 
 ```text
 Không đủ hàng
-→ không được approve order
+→ không được duyệt đơn
 ```
 
 ---
@@ -262,16 +260,16 @@ Không đủ hàng
 ## BR-INV-002 — Mọi thay đổi tồn kho phải có lịch sử
 
 ```text
-Không update stock trực tiếp
+Không update trực tiếp số tồn
 ```
 
 ---
 
-## BR-INV-003 — Ledger bất biến
+## BR-INV-003 — Sổ tồn kho là bất biến
 
 ```text
-Không sửa movement cũ
-Chỉ được tạo movement mới
+Không sửa lịch sử cũ
+Chỉ được tạo lịch sử mới
 ```
 
 ---
@@ -279,8 +277,8 @@ Chỉ được tạo movement mới
 ## BR-INV-004 — Không cho xuất hàng hết hạn
 
 ```text
-Expired batch
-→ blocked
+Lô hết hạn
+→ không được xuất
 ```
 
 ---
@@ -294,14 +292,14 @@ Lô gần hết hạn
 
 ---
 
-# 2. Debt Rules
+# 2. Luật công nợ
 
 ---
 
 ## BR-DEBT-001 — Mọi thay đổi công nợ phải có lịch sử
 
 ```text
-Không sửa trực tiếp debt
+Không sửa trực tiếp công nợ
 ```
 
 ---
@@ -309,90 +307,90 @@ Không sửa trực tiếp debt
 ## BR-DEBT-002 — Vượt hạn mức nợ
 
 ```text
-Dealer vượt credit limit
-→ không được approve order
+Đại lý vượt hạn mức công nợ
+→ không được duyệt đơn
 ```
 
 ---
 
-## BR-DEBT-003 — Dealer blocked
+## BR-DEBT-003 — Đại lý bị khóa
 
 ```text
-Dealer bị block
+Đại lý bị block
 → không được tạo đơn
 ```
 
 ---
 
-# 3. Order Rules
+# 3. Luật đơn hàng
 
 ---
 
-## BR-ORDER-001 — Trước khi approve order phải check
+## BR-ORDER-001 — Trước khi duyệt đơn phải kiểm tra
 
 ```text
-- dealer status
-- debt
-- inventory
-- batch validity
+- trạng thái đại lý
+- công nợ
+- tồn kho
+- lô hàng
 ```
 
 ---
 
-## BR-ORDER-002 — Approve order
+## BR-ORDER-002 — Duyệt đơn hàng
 
 ```text
-Approve order
-→ reserve inventory
-→ generate picking task
+Duyệt đơn
+→ giữ tồn kho
+→ tạo danh sách lấy hàng
 ```
 
 ---
 
-# 4. Warehouse Rules
+# 4. Luật kho
 
 ---
 
-## BR-WH-001 — Picking phải đúng
+## BR-WH-001 — Lấy hàng phải đúng
 
 ```text
-- đúng batch
+- đúng lô
 - đúng số lượng
 - đúng vị trí
 ```
 
 ---
 
-## BR-WH-002 — Không pick expired batch
+## BR-WH-002 — Không lấy hàng hết hạn
 
 ```text
-Expired batch
-→ blocked
+Lô hết hạn
+→ bị chặn
 ```
 
 ---
 
-# 5. Audit Rules
+# 5. Luật kiểm tra lịch sử
 
 ---
 
-## BR-AUDIT-001 — Mọi hành động quan trọng phải có log
+## BR-AUDIT-001 — Hành động quan trọng phải có log
 
 Ví dụ:
 
 ```text
-- approve order
-- inventory adjustment
-- debt adjustment
-- delete actions
+- duyệt đơn
+- chỉnh kho
+- chỉnh công nợ
+- xóa dữ liệu
 ```
 
 ---
 
-## BR-AUDIT-002 — Không xóa lịch sử
+## BR-AUDIT-002 — Không được xóa lịch sử
 
 ```text
-History must be immutable
+Lịch sử phải được lưu lại
 ```
 
 ---
@@ -401,13 +399,11 @@ History must be immutable
 
 # 📄 03-business-entities.md
 
-# BUSINESS ENTITIES
-
-> Các đối tượng chính của business.
+# CÁC ĐỐI TƯỢNG CHÍNH CỦA HỆ THỐNG
 
 ---
 
-# 1. Dealer (Đại lý)
+# 1. Đại lý
 
 ---
 
@@ -417,39 +413,39 @@ History must be immutable
 
 ---
 
-## Lifecycle
+## Vòng đời
 
 ```text
 Tiềm năng
 ↓
 Đăng ký
 ↓
-Active
+Hoạt động
 ↓
-Inactive / Blocked
+Ngưng hoạt động / Bị khóa
 ```
 
 ---
 
-## Core Data
+## Dữ liệu chính
 
 ```text
-- code
-- name
-- phone
-- address
-- province
-- district
-- credit limit
-- payment terms
-- current debt
-- sales rep
-- status
+- mã đại lý
+- tên đại lý
+- số điện thoại
+- địa chỉ
+- tỉnh/thành
+- quận/huyện
+- hạn mức công nợ
+- thời gian được nợ
+- công nợ hiện tại
+- sale phụ trách
+- trạng thái
 ```
 
 ---
 
-# 2. Product (Sản phẩm)
+# 2. Sản phẩm
 
 ---
 
@@ -459,43 +455,43 @@ Thuốc BVTV được phân phối.
 
 ---
 
-## Core Data
+## Dữ liệu chính
 
 ```text
-- SKU
-- name
-- category
-- unit
-- pricing
-- status
+- mã sản phẩm
+- tên sản phẩm
+- danh mục
+- đơn vị tính
+- giá bán
+- trạng thái
 ```
 
 ---
 
-# 3. Batch (Lô hàng)
+# 3. Lô hàng
 
 ---
 
 ## Ý nghĩa
 
-Mỗi lần nhập hàng tạo một batch riêng.
+Mỗi lần nhập hàng tạo một lô riêng.
 
 ---
 
-## Core Data
+## Dữ liệu chính
 
 ```text
-- batch code
-- product
-- expiry date
-- quantity
-- warehouse location
-- status
+- mã lô
+- sản phẩm
+- hạn sử dụng
+- số lượng
+- vị trí kho
+- trạng thái
 ```
 
 ---
 
-# 4. Inventory Movement
+# 4. Biến động kho
 
 ---
 
@@ -505,20 +501,20 @@ Lịch sử thay đổi tồn kho.
 
 ---
 
-## Movement Types
+## Loại biến động
 
 ```text
-- import
-- export
-- return
-- damaged
-- adjustment
-- transfer
+- nhập kho
+- xuất kho
+- trả hàng
+- hàng hỏng
+- điều chỉnh
+- chuyển vị trí
 ```
 
 ---
 
-# 5. Order
+# 5. Đơn hàng
 
 ---
 
@@ -528,66 +524,66 @@ Lịch sử thay đổi tồn kho.
 
 ---
 
-## Lifecycle
+## Vòng đời
 
 ```text
-Draft
+Nháp
 ↓
-Pending
+Chờ duyệt
 ↓
-Approved
+Đã duyệt
 ↓
-Picking
+Đang lấy hàng
 ↓
-Packed
+Đã đóng gói
 ↓
-Delivering
+Đang giao
 ↓
-Delivered
+Đã giao
 ↓
-Completed
+Hoàn tất
 ```
 
 ---
 
-## Core Data
+## Dữ liệu chính
 
 ```text
-- dealer
-- items
-- quantities
-- batch allocations
-- delivery info
-- debt impact
-- statuses
+- đại lý
+- sản phẩm
+- số lượng
+- lô xuất
+- thông tin giao hàng
+- công nợ phát sinh
+- trạng thái
 ```
 
 ---
 
-# 6. Picking Task
+# 6. Danh sách lấy hàng
 
 ---
 
 ## Ý nghĩa
 
-Danh sách lấy hàng cho kho.
+Danh sách để kho đi lấy hàng.
 
 ---
 
-## Core Data
+## Dữ liệu chính
 
 ```text
-- product
-- batch
-- quantity
-- location
-- picker
-- status
+- sản phẩm
+- lô hàng
+- số lượng
+- vị trí
+- nhân viên lấy hàng
+- trạng thái
 ```
 
 ---
 
-# 7. Delivery
+# 7. Giao hàng
 
 ---
 
@@ -597,19 +593,19 @@ Thông tin giao hàng.
 
 ---
 
-## Core Data
+## Dữ liệu chính
 
 ```text
-- order
-- driver
-- delivery status
-- delivery proof
-- delivery time
+- đơn hàng
+- người giao
+- trạng thái giao
+- ảnh xác nhận
+- thời gian giao
 ```
 
 ---
 
-# 8. Debt Entry
+# 8. Công nợ
 
 ---
 
@@ -619,17 +615,17 @@ Lịch sử thay đổi công nợ.
 
 ---
 
-## Types
+## Loại công nợ
 
 ```text
-- invoice
-- payment
-- adjustment
+- phát sinh hóa đơn
+- thanh toán
+- điều chỉnh
 ```
 
 ---
 
-# 9. Warehouse Location
+# 9. Vị trí kho
 
 ---
 
@@ -639,7 +635,7 @@ Vị trí vật lý trong kho.
 
 ---
 
-## Example
+## Ví dụ
 
 ```text
 Dãy 01
@@ -649,21 +645,21 @@ Dãy 01
 
 ---
 
-# 10. AI Alert
+# 10. AI cảnh báo
 
 ---
 
 ## Ý nghĩa
 
-Cảnh báo hỗ trợ vận hành.
+AI hỗ trợ vận hành.
 
 ---
 
-## Examples
+## Ví dụ
 
 ```text
 - hàng sắp hết
-- batch sắp hết hạn
+- lô sắp hết hạn
 - đại lý nợ quá hạn
 - sản phẩm bán nhanh
 ```
