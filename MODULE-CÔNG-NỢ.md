@@ -509,3 +509,22 @@ chứ không chỉ là:
 ```text
 WooCommerce payment screen
 ```
+
+
+Bulk Actions
+
+Admin cần:
+
+Chọn 10 dealer → Gửi SMS nhắc nợ hàng loạt
+
+Chọn 5 dealer → Tăng limit hàng loạt (đợt sale)
+
+Chọn 3 dealer → Khóa hàng loạt
+
+Thêm checkbox ở đầu mỗi row + thanh công cụ:
+
+[ ] Chú Sĩ   45tr   Warning
+[ ] Minh Châu 80tr   Locked
+[ ] Đức Tâm   20tr   Normal
+
+[Bulk Actions ▼]  [Send SMS] [Export] [Adjust Limit] [Lock Dealers]
