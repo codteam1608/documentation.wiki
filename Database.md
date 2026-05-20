@@ -1,90 +1,15 @@
-# Distribution System — Database Architecture
 
-> Kiến trúc hệ thống phân phối sử dụng:
->
-> ```text
-> WooCommerce
-> +
-> Custom Distribution Plugin
-> ```
->
-> Mục tiêu:
->
-> ```text
-> Quản lý Đại lý
-> Quản lý công nợ
-> Quản lý tồn kho theo batch
-> FEFO
-> Reserve tồn kho
-> Picking
-> Delivery
-> Reverse logistics
-> ```
->
-> theo hướng:
->
-> ```text
-> Production-grade Distribution ERP
-> ```
+# DISTRIBUTION ERP SYSTEM — DATABASE ARCHITECTURE
+# (WooCommerce + Distribution Operational Engine)
 
 ---
 
-# 1. TỔNG QUAN KIẾN TRÚC
-
-```text
-WooCommerce
-=
-Commerce Engine
-(Xử lý thương mại điện tử)
-
-Distribution Plugin
-=
-Operational ERP Layer
-(Xử lý vận hành phân phối)
-```
-
----
-
-# Ý nghĩa
-
-WooCommerce sẽ phụ trách:
-
-```text
-✓ Orders
-✓ Products
-✓ Customers
-✓ Checkout
-✓ Payment
-✓ Totals
-✓ Taxes
-```
-
----
-
-# Custom Distribution Plugin sẽ phụ trách:
-
-```text
-✓ Đại lý
-✓ Công nợ
-✓ Bảng giá
-✓ Kho
-✓ Batch
-✓ FEFO
-✓ Reserve inventory
-✓ Picking
-✓ Delivery
-✓ Returns
-✓ Validation
-```
-
----
-
-# Tư duy đúng
+# 1. MỤC TIÊU HỆ THỐNG
 
 Hệ thống này KHÔNG còn là:
 
 ```text
-website bán hàng WooCommerce
+WooCommerce website thông thường
 ```
 
 ---
@@ -92,16 +17,75 @@ website bán hàng WooCommerce
 # MÀ là:
 
 ```text
-hệ thống vận hành phân phối
+Distribution ERP Platform
 ```
 
 ---
 
-# 2. NGUYÊN TẮC KIẾN TRÚC
+# Hệ thống phục vụ:
+
+```text
+✓ Quản lý Đại lý (Dealer Management)
+✓ Quản lý Công nợ (Debt Management)
+✓ Quản lý Kho (Warehouse Management)
+✓ Quản lý Batch / Expiry
+✓ FEFO Allocation
+✓ Inventory Reservation
+✓ Picking Workflow
+✓ Delivery Workflow
+✓ Return Workflow
+✓ Inventory Ledger
+✓ Operational Audit
+```
 
 ---
 
-# PRINCIPLE #1
+# 2. KIẾN TRÚC TỔNG THỂ
+
+```text
+                    ┌────────────────────┐
+                    │    WooCommerce     │
+                    │  Commerce Engine   │
+                    └─────────┬──────────┘
+                              │
+         ┌────────────────────┼────────────────────┐
+         │                    │                    │
+         ▼                    ▼                    ▼
+
+ ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+ │ Dealer Layer   │  │ Inventory Layer│  │ Workflow Layer │
+ └────────────────┘  └────────────────┘  └────────────────┘
+
+         │                    │                    │
+         └────────────────────┼────────────────────┘
+                              ▼
+
+                 ┌────────────────────┐
+                 │ Distribution DB    │
+                 │ Operational Layer  │
+                 └────────────────────┘
+```
+
+---
+
+# 3. KIẾN TRÚC PHÂN LỚP
+
+| Layer | Vai trò |
+|---|---|
+| WooCommerce Layer | Orders / Products / Checkout |
+| Distribution Layer | Business Operations |
+| Inventory Layer | Warehouse & Stock |
+| Workflow Layer | Picking / Delivery / Returns |
+| Projection Layer | Dashboard / Reporting |
+| Ledger Layer | Audit / Financial Trace |
+
+---
+
+# 4. NGUYÊN TẮC KIẾN TRÚC
+
+---
+
+# PRINCIPLE #1 — REUSE WOOCORE
 
 ## Không duplicate dữ liệu WooCommerce
 
@@ -117,48 +101,41 @@ hệ thống vận hành phân phối
 
 ---
 
-# Vì Woo đã làm rất tốt phần này.
-
----
-
-# Plugin chỉ bổ sung:
+# WooCommerce phụ trách:
 
 ```text
-business logic
+✓ Orders
+✓ Products
+✓ Customers
+✓ Checkout
+✓ Payment
+✓ Taxes
 ```
 
 ---
 
-# Ví dụ
-
-Woo Order:
+# Distribution Plugin phụ trách:
 
 ```text
-Order #1001
+✓ Dealers
+✓ Debt
+✓ Inventory
+✓ FEFO
+✓ Reserve
+✓ Picking
+✓ Delivery
+✓ Returns
 ```
 
 ---
 
-# Distribution Plugin sẽ bổ sung:
+# PRINCIPLE #2 — LEDGER ARCHITECTURE
 
-```text
-✓ dealer nào
-✓ công nợ hợp lệ không
-✓ batch nào được xuất
-✓ reserve tồn kho
-✓ picking
-✓ delivery
-```
+## Inventory & Debt phải có lịch sử
 
 ---
 
-# PRINCIPLE #2
-
-## Ledger-based architecture
-
----
-
-# KHÔNG update trực tiếp:
+# KHÔNG:
 
 ```text
 stock = 100
@@ -166,7 +143,7 @@ stock = 100
 
 ---
 
-# MÀ phải lưu lịch sử:
+# MÀ:
 
 ```text
 inventory_movements
@@ -189,111 +166,68 @@ Mọi thay đổi đều trace được:
 
 ---
 
-# Đây là tư duy:
+# PRINCIPLE #3 — INVENTORY SAFETY
 
-```text
-ERP / accounting system
-```
+## Chống oversell
 
 ---
 
-# PRINCIPLE #3
-
-## Inventory phải an toàn
-
----
-
-# Vì distribution rất dễ gặp:
+# Cần:
 
 ```text
-2 orders cùng lấy batch cuối
-```
-
----
-
-# Nên hệ thống cần:
-
-```text
+✓ transactions
 ✓ row locking
-✓ transactional reserve
-✓ reservation timeout
+✓ reservation
 ✓ retry logic
+✓ timeout cleanup
 ```
 
 ---
 
-# Nếu không:
+# PRINCIPLE #4 — SCALE-FRIENDLY
+
+## Không query Woo meta trực tiếp khi scale lớn
+
+---
+
+# KHÔNG:
 
 ```text
-oversell chắc chắn xảy ra
+wp_postmeta joins everywhere
 ```
 
 ---
 
-# PRINCIPLE #4
-
-## Read-optimized architecture
-
----
-
-# Không query trực tiếp quá nhiều từ:
+# MÀ:
 
 ```text
-wp_posts
-wp_postmeta
-```
-
----
-
-# Vì Woo tables sẽ rất lớn.
-
----
-
-# Thay vào đó:
-
-```text
-summary tables
 projection tables
+summary tables
 ```
 
 ---
 
-# Ý nghĩa
+# 5. DATABASE GROUPS
 
-Giúp:
-
-```text
-✓ dashboard nhanh
-✓ dealer report nhanh
-✓ inventory report nhanh
-✓ delivery report nhanh
-```
-
----
-
-# 3. DATABASE GROUPS
-
-| Nhóm bảng | Vai trò |
+| Group | Vai trò |
 |---|---|
 | Woo Tables | Orders / Products / Customers |
-| Dealer Tables | Hồ sơ đại lý |
+| Dealer Tables | Quản lý đại lý |
 | Pricing Tables | Bảng giá |
 | Debt Tables | Công nợ |
 | Inventory Tables | Tồn kho |
-| Reservation Tables | Giữ tồn kho |
-| Allocation Tables | FEFO |
+| Reservation Tables | Reserve inventory |
+| Allocation Tables | FEFO allocation |
 | Picking Tables | Kho lấy hàng |
 | Delivery Tables | Giao hàng |
 | Return Tables | Hàng trả |
-| Ledger Tables | Lịch sử bất biến |
-| Projection Tables | Tăng tốc query |
-| System Tables | Logs / validations |
+| Ledger Tables | Audit history |
+| Projection Tables | Dashboard/reporting |
+| System Tables | Logs/validation |
 
 ---
 
-# 4. WOOCORE TABLES
-
-> Reuse từ WooCommerce.
+# 6. WOO TABLES (REUSE)
 
 ---
 
@@ -307,17 +241,19 @@ Lưu:
 ✓ Dealers
 ✓ Admins
 ✓ Sales
-✓ Warehouse staff
+✓ Warehouse Staff
 ```
 
 ---
 
-# dealer thực chất là gì?
+# Giải thích
+
+Dealer thực chất là:
 
 ```text
 Woo Customer
 +
-Business Entity
+Distribution Entity
 ```
 
 ---
@@ -327,21 +263,21 @@ Business Entity
 Dealer:
 
 ```text
-✓ có thể login
-✓ có thể tạo order
-✓ có account Woo
+✓ có tài khoản login
 ✓ có order history
+✓ dùng portal Woo
+✓ có quyền customer
 ```
 
 ---
 
-# NHƯNG plugin bổ sung thêm:
+# NHƯNG plugin bổ sung:
 
 ```text
-✓ pricing group
 ✓ debt
+✓ pricing
 ✓ warehouse
-✓ operational logic
+✓ workflow
 ```
 
 ---
@@ -359,18 +295,23 @@ product
 
 ---
 
-# Ví dụ
+# Woo Order vẫn là:
 
-| post_type | Ý nghĩa |
-|---|---|
-| shop_order | Đơn hàng |
-| product | Sản phẩm |
+```text
+source of truth
+```
+
+---
+
+# Nghĩa là:
+
+```text
+order thật vẫn là Woo Order
+```
 
 ---
 
-# 5. DEALER TABLES
-
----
+# 7. DEALER TABLES
 
 # dealer_profiles
 
@@ -380,31 +321,7 @@ Thông tin business của Dealer.
 
 ---
 
-# dealer_profiles KHÔNG thay thế wp_users
-
----
-
-# MÀ là:
-
-```text
-business extension layer
-```
-
----
-
-# Ví dụ
-
-| Field | Ý nghĩa |
-|---|---|
-| dealer_code | Mã đại lý |
-| pricing_group_id | Dealer thuộc bảng giá nào |
-| warehouse_id | Kho mặc định |
-| sales_user_id | Sales phụ trách |
-| credit_enabled | Có cho công nợ không |
-
----
-
-# Ý nghĩa thực tế
+# Giải thích
 
 Dealer login bằng:
 
@@ -414,12 +331,76 @@ wp_users
 
 ---
 
-# Nhưng khi vận hành:
-
-Plugin sẽ đọc:
+# Nhưng vận hành sẽ đọc:
 
 ```text
 dealer_profiles
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key | Description |
+|---|---|---|---|
+| id | bigint | PK | Dealer internal ID |
+| user_id | bigint | FK | Link tới wp_users.ID |
+| dealer_code | varchar(50) | UNIQUE | Mã đại lý |
+| dealer_name | varchar(255) | INDEX | Tên đại lý |
+| contact_name | varchar(255) | | Người đặt hàng |
+| phone | varchar(20) | INDEX | Số điện thoại |
+| province | varchar(100) | INDEX | Tỉnh/thành |
+| address | text | | Địa chỉ |
+| pricing_group_id | bigint | FK | Bảng giá |
+| sales_user_id | bigint | FK | Sales phụ trách |
+| warehouse_id | bigint | FK | Kho mặc định |
+| credit_enabled | tinyint(1) | | Cho phép công nợ |
+| status | enum | INDEX | active/suspended |
+| created_at | datetime | | Ngày tạo |
+| updated_at | datetime | | Ngày cập nhật |
+
+---
+
+# PRIMARY KEY
+
+```sql
+PRIMARY KEY (id)
+```
+
+---
+
+# FOREIGN KEYS
+
+```sql
+FOREIGN KEY (user_id)
+REFERENCES wp_users(ID)
+
+FOREIGN KEY (pricing_group_id)
+REFERENCES pricing_groups(id)
+
+FOREIGN KEY (warehouse_id)
+REFERENCES warehouses(id)
+```
+
+---
+
+# INDEX STRATEGY
+
+```sql
+INDEX idx_dealer_name (dealer_name)
+INDEX idx_phone (phone)
+INDEX idx_province (province)
+INDEX idx_status (status)
+```
+
+---
+
+# BUSINESS RULES
+
+```text
+✓ dealer phải map tới wp_user
+✓ dealer phải có pricing group
+✓ suspended dealer không được tạo order
 ```
 
 ---
@@ -432,12 +413,31 @@ Snapshot công nợ hiện tại.
 
 ---
 
-# Ví dụ
+# Giải thích
 
-| Field | Value |
-|---|---|
-| current_debt | 4,000,000 |
-| credit_limit | 10,000,000 |
+Đây là:
+
+```text
+current state table
+```
+
+---
+
+# Không phải ledger lịch sử.
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key | Description |
+|---|---|---|---|
+| id | bigint | PK | Internal ID |
+| dealer_id | bigint | FK | Dealer |
+| current_debt | decimal(18,2) | | Công nợ hiện tại |
+| credit_limit | decimal(18,2) | | Hạn mức |
+| payment_terms_days | int | | Số ngày thanh toán |
+| allow_over_limit | tinyint(1) | | Cho vượt hạn mức |
+| updated_at | datetime | | Last update |
 
 ---
 
@@ -445,45 +445,52 @@ Snapshot công nợ hiện tại.
 
 ## Vai trò
 
-Lịch sử tăng giảm công nợ.
+Lưu lịch sử tăng giảm công nợ.
 
 ---
 
-# KHÔNG overwrite debt trực tiếp.
+# Giải thích
+
+Ledger = sổ cái.
 
 ---
 
-# MÀ:
-
-```text
-ghi từng transaction
-```
+# KHÔNG overwrite debt.
 
 ---
 
-# Ví dụ
+# MÀ append transaction history.
 
-| Action | Amount |
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key | Description |
+|---|---|---|---|
+| id | bigint | PK | Ledger ID |
+| dealer_id | bigint | FK | Dealer |
+| order_id | bigint | FK | Woo Order |
+| ledger_type | enum | INDEX | debit/payment/etc |
+| amount | decimal(18,2) | | Giá trị |
+| balance_after | decimal(18,2) | | Công nợ sau giao dịch |
+| note | text | | Ghi chú |
+| created_by | bigint | FK | User thao tác |
+| created_at | datetime | INDEX | Thời gian |
+
+---
+
+# ledger_type
+
+| Type | Ý nghĩa |
 |---|---|
-| Order created | +2,000,000 |
-| Payment received | -1,000,000 |
+| debit | Tăng công nợ |
+| payment | Dealer thanh toán |
+| adjustment | Điều chỉnh |
+| refund | Hoàn tiền |
 
 ---
 
-# Điều này giúp:
-
-```text
-✓ audit
-✓ rollback
-✓ accounting
-✓ reconciliation
-```
-
----
-
-# 6. PRICING TABLES
-
----
+# 8. PRICING TABLES
 
 # pricing_groups
 
@@ -495,11 +502,23 @@ Danh sách bảng giá.
 
 # Ví dụ
 
-| Group |
-|---|
-| Giá lẻ |
-| Giá nhà thuốc |
-| Giá VIP |
+```text
+✓ Giá lẻ
+✓ Giá đại lý
+✓ Giá VIP
+✓ Giá nhà thuốc
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| group_name | varchar(255) | UNIQUE |
+| status | enum | INDEX |
+| created_at | datetime | |
 
 ---
 
@@ -507,35 +526,33 @@ Danh sách bảng giá.
 
 ## Vai trò
 
-Giá từng sản phẩm theo nhóm giá.
+Giá sản phẩm theo bảng giá.
 
 ---
 
-# Ví dụ
+# TABLE STRUCTURE
 
-| Product | Retail | Pharmacy |
+| Column | Type | Key |
 |---|---|---|
-| Factac | 120k | 100k |
+| id | bigint | PK |
+| pricing_group_id | bigint | FK |
+| product_id | bigint | FK |
+| price | decimal(18,2) | |
+| start_date | datetime | |
+| end_date | datetime | |
+| status | enum | INDEX |
 
 ---
 
-# Khi tạo order
+# UNIQUE CONSTRAINT
 
-Plugin sẽ:
-
-```text
-dealer
-↓
-pricing group
-↓
-apply product pricing
+```sql
+UNIQUE(pricing_group_id, product_id)
 ```
 
 ---
 
-# 7. INVENTORY TABLES
-
----
+# 9. INVENTORY TABLES
 
 # warehouses
 
@@ -545,35 +562,44 @@ Danh sách kho.
 
 ---
 
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| warehouse_code | varchar(50) | UNIQUE |
+| warehouse_name | varchar(255) | |
+| address | text | |
+| status | enum | INDEX |
+
+---
+
 # inventory_batches
 
 ## Vai trò
 
-Quản lý tồn kho theo batch.
+Tồn kho theo batch.
 
 ---
 
-# Vì distribution thực tế cần:
+# Giải thích
+
+Batch = lô hàng.
+
+---
+
+# Vì distribution cần:
 
 ```text
-✓ expiry date
+✓ expiry tracking
 ✓ FEFO
-✓ batch tracking
-✓ cost price
+✓ cost tracking
+✓ batch traceability
 ```
 
 ---
 
-# Ví dụ
-
-| Batch | Expiry | Qty |
-|---|---|---|
-| LOT-001 | 06/2026 | 20 |
-| LOT-002 | 12/2026 | 100 |
-
----
-
-# FEFO
+# FEFO là gì?
 
 ```text
 First Expired First Out
@@ -589,11 +615,60 @@ batch gần hết hạn xuất trước
 
 ---
 
+# TABLE STRUCTURE
+
+| Column | Type | Key | Description |
+|---|---|---|---|
+| id | bigint | PK | Batch ID |
+| warehouse_id | bigint | FK | Kho |
+| product_id | bigint | FK | Product |
+| supplier_id | bigint | FK | Nhà cung cấp |
+| batch_code | varchar(100) | INDEX | Mã batch |
+| expiry_date | date | INDEX | Hạn sử dụng |
+| received_at | datetime | INDEX | Ngày nhập |
+| cost_price | decimal(18,2) | | Giá vốn |
+| currency | varchar(3) | | Tiền tệ |
+| qty | decimal(18,2) | | Tổng tồn |
+| reserved_qty | decimal(18,2) | | Đã reserve |
+| available_qty | decimal(18,2) | | Có thể bán |
+| location_code | varchar(100) | INDEX | Vị trí kho |
+| batch_status | enum | INDEX | active/expired |
+| created_at | datetime | | Created |
+
+---
+
+# INVENTORY FORMULA
+
+```text
+available_qty
+=
+qty
+-
+reserved_qty
+```
+
+---
+
+# FEFO INDEX
+
+```sql
+INDEX idx_fefo
+(product_id, expiry_date, available_qty)
+```
+
+---
+
 # inventory_reservations
 
 ## Vai trò
 
-Giữ tồn kho cho Order.
+Reserve inventory cho orders.
+
+---
+
+# Giải thích
+
+Reserve = giữ hàng.
 
 ---
 
@@ -607,7 +682,7 @@ Kho có:
 
 ---
 
-# Order A reserve:
+# Order reserve:
 
 ```text
 70
@@ -615,7 +690,7 @@ Kho có:
 
 ---
 
-# Available stock:
+# Available stock còn:
 
 ```text
 30
@@ -623,41 +698,39 @@ Kho có:
 
 ---
 
-# Ý nghĩa
+# TABLE STRUCTURE
 
-Tránh:
-
-```text
-2 orders bán cùng tồn kho
-```
-
----
-
-# expires_at
-
-## Vai trò
-
-Nếu reserve quá lâu:
-
-```text
-release stock lại
-```
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| order_item_id | bigint | FK |
+| batch_id | bigint | FK |
+| reserved_qty | decimal(18,2) | |
+| reservation_type | enum | INDEX |
+| reservation_status | enum | INDEX |
+| expires_at | datetime | INDEX |
+| created_at | datetime | |
 
 ---
 
-# Ví dụ
+# reservation_type
 
-```text
-reserve 30 phút
-```
+| Type | Ý nghĩa |
+|---|---|
+| temporary | Giữ tạm |
+| confirmed | Giữ chính thức |
 
 ---
 
-# Nếu không confirm:
+# reservation_status
 
-```text
-auto release
-```
+| Status | Ý nghĩa |
+|---|---|
+| active | Đang giữ |
+| released | Đã release |
+| expired | Hết hạn |
+| completed | Đã xuất hàng |
 
 ---
 
@@ -665,127 +738,135 @@ auto release
 
 ## Vai trò
 
-Ledger tồn kho.
+Inventory Ledger.
 
 ---
 
-# Đây là bảng CỰC KỲ QUAN TRỌNG.
+# Đây là bảng QUAN TRỌNG NHẤT của inventory system.
 
 ---
 
-# Mọi movement inventory đều đi qua đây.
+# Mọi thay đổi inventory đều đi qua đây.
 
 ---
 
-# Ví dụ
+# TABLE STRUCTURE
 
-| Action | Qty |
+| Column | Type | Key | Description |
+|---|---|---|---|
+| id | bigint | PK | Movement ID |
+| movement_group_id | varchar(100) | INDEX | Group business event |
+| reservation_id | bigint | FK | Reservation |
+| allocation_id | bigint | FK | Allocation |
+| warehouse_id | bigint | FK | Warehouse |
+| product_id | bigint | FK | Product |
+| batch_id | bigint | FK | Batch |
+| source_batch_id | bigint | FK | Batch nguồn |
+| destination_batch_id | bigint | FK | Batch đích |
+| movement_type | enum | INDEX | in/out/reserve |
+| movement_reason | enum | INDEX | sale/return/etc |
+| qty | decimal(18,2) | | Quantity |
+| balance_after | decimal(18,2) | | Tồn sau thay đổi |
+| reference_type | varchar(50) | | Order/Return |
+| reference_id | bigint | | ID tham chiếu |
+| created_by | bigint | FK | User thao tác |
+| created_at | datetime | INDEX | Created |
+
+---
+
+# movement_type
+
+| Type | Ý nghĩa |
 |---|---|
-| nhập kho | +100 |
-| reserve | -20 available |
-| xuất hàng | -20 |
-| trả hàng | +10 |
+| in | Nhập kho |
+| out | Xuất kho |
+| reserve | Giữ hàng |
+| release | Release reserve |
+| adjustment | Điều chỉnh |
+| transfer | Chuyển kho |
+| return | Hàng trả |
 
 ---
 
 # movement_reason
 
-Giúp biết:
-
-```text
-tại sao inventory thay đổi
-```
-
----
-
-# Ví dụ
-
-```text
-sale
-return
-damaged
-expired
-adjustment
-transfer
-```
+| Reason | Ý nghĩa |
+|---|---|
+| sale | Bán hàng |
+| return | Hàng trả |
+| expired | Hết hạn |
+| damaged | Hỏng |
+| adjustment | Điều chỉnh |
+| reserve | Reserve |
+| release | Release |
 
 ---
 
-# movement_group_id
-
-## Vai trò
-
-Group nhiều inventory events thành 1 business event.
-
----
-
-# Ví dụ
-
-Delivery complete có thể tạo:
-
-```text
-✓ stock out
-✓ reserve release
-✓ debt update
-✓ audit log
-```
-
----
-
-# movement_group_id giúp trace toàn bộ.
-
----
-
-# 8. ALLOCATION TABLES
-
----
+# 10. ALLOCATION TABLES
 
 # order_allocations
 
 ## Vai trò
 
-Lưu batch nào được allocate cho order nào.
+Kết quả FEFO allocation.
 
 ---
 
-# Ví dụ
+# Giải thích
 
-| Order | Batch | Qty |
-|---|---|---|
-| #1001 | LOT-001 | 20 |
-| #1001 | LOT-002 | 30 |
-
----
-
-# Đây chính là:
+System xác định:
 
 ```text
-FEFO allocation result
+order nào lấy batch nào
 ```
 
 ---
 
-# 9. PICKING TABLES
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| order_item_id | bigint | FK |
+| batch_id | bigint | FK |
+| allocated_qty | decimal(18,2) | |
+| allocation_status | enum | INDEX |
 
 ---
+
+# allocation_status
+
+| Status | Ý nghĩa |
+|---|---|
+| allocated | Đã allocate |
+| released | Đã release |
+| picked | Đã pick |
+| completed | Hoàn tất |
+
+---
+
+# 11. PICKING TABLES
 
 # picking_tasks
 
 ## Vai trò
 
-Phiếu lấy hàng cho kho.
+Phiếu lấy hàng.
 
 ---
 
-# Ví dụ
+# TABLE STRUCTURE
 
-```text
-Order #1001
-↓
-Kho lấy:
-LOT-001 x20
-LOT-002 x30
-```
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| warehouse_id | bigint | FK |
+| picker_user_id | bigint | FK |
+| picking_status | enum | INDEX |
+| picked_at | datetime | |
+| created_at | datetime | |
 
 ---
 
@@ -797,20 +878,21 @@ Chi tiết từng dòng lấy hàng.
 
 ---
 
-# Điều này giúp:
+# TABLE STRUCTURE
 
-```text
-✓ warehouse operations
-✓ scanning
-✓ verification
-✓ partial picking
-```
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| picking_task_id | bigint | FK |
+| order_item_id | bigint | FK |
+| batch_id | bigint | FK |
+| requested_qty | decimal(18,2) | |
+| picked_qty | decimal(18,2) | |
+| picking_item_status | enum | INDEX |
 
 ---
 
-# 10. DELIVERY TABLES
-
----
+# 12. DELIVERY TABLES
 
 # delivery_tasks
 
@@ -820,30 +902,42 @@ Phiếu giao hàng.
 
 ---
 
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| dealer_id | bigint | FK |
+| delivery_user_id | bigint | FK |
+| delivery_status | enum | INDEX |
+| shipped_at | datetime | |
+| delivered_at | datetime | |
+
+---
+
 # delivery_logs
 
 ## Vai trò
 
-Log lịch sử giao hàng.
+Lịch sử giao hàng.
 
 ---
 
-# Khi delivered
+# TABLE STRUCTURE
 
-System sẽ tự:
-
-```text
-✓ deduct inventory
-✓ update debt
-✓ finalize order
-✓ create ledgers
-```
-
----
-
-# 11. RETURN TABLES
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| delivery_task_id | bigint | FK |
+| delivery_status | enum | INDEX |
+| note | text | |
+| created_by | bigint | FK |
+| created_at | datetime | INDEX |
 
 ---
+
+# 13. RETURN TABLES
 
 # return_transactions
 
@@ -853,121 +947,105 @@ Quản lý hàng trả.
 
 ---
 
-# Vì return trong distribution rất phức tạp.
+# Reverse logistics = quy trình xử lý hàng trả.
 
 ---
 
-# Return ảnh hưởng:
+# TABLE STRUCTURE
 
-```text
-✓ inventory
-✓ debt
-✓ batch
-✓ accounting
-✓ warehouse
-```
-
----
-
-# Ví dụ
-
-Dealer trả:
-
-```text
-10 hộp gần hết hạn
-```
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| return_type | enum | INDEX |
+| order_id | bigint | FK |
+| dealer_id | bigint | FK |
+| warehouse_id | bigint | FK |
+| batch_id | bigint | FK |
+| return_qty | decimal(18,2) | |
+| reason | text | |
+| inventory_action | enum | INDEX |
+| debt_adjustment_amount | decimal(18,2) | |
+| approval_status | enum | INDEX |
+| approved_by | bigint | FK |
+| created_at | datetime | INDEX |
 
 ---
 
-# System phải biết:
+# inventory_action
 
-```text
-✓ nhập lại kho?
-✓ discard?
-✓ quarantine?
-✓ giảm công nợ?
-```
-
----
-
-# Đây là:
-
-```text
-reverse logistics
-```
+| Action | Ý nghĩa |
+|---|---|
+| restock | Nhập lại kho |
+| discard | Hủy |
+| quarantine | Cách ly |
+| supplier_return | Trả NCC |
 
 ---
 
-# 12. PROJECTION TABLES
-
----
+# 14. PROJECTION TABLES
 
 # distribution_order_summary
 
 ## Vai trò
 
-Tăng tốc query orders.
+Tăng tốc dashboard/reporting.
 
 ---
 
-# Vì query trực tiếp Woo meta sẽ chậm khi scale lớn.
-
----
-
-# Projection tables KHÔNG phải source of truth.
+# KHÔNG phải source of truth.
 
 ---
 
 # MÀ là:
 
 ```text
-read-optimized views
+read-optimized table
 ```
 
 ---
 
-# Ví dụ
+# TABLE STRUCTURE
 
-Dashboard cần:
-
-```text
-orders theo dealer
-```
-
----
-
-# Thay vì join:
-
-```text
-wp_posts
-wp_postmeta
-woocommerce_order_items
-...
-```
+| Column |
+|---|
+| order_id |
+| dealer_id |
+| warehouse_id |
+| order_status |
+| payment_status |
+| reserved_status |
+| delivery_status |
+| total_amount |
+| debt_amount |
+| created_at |
 
 ---
 
-# Chỉ query:
+# inventory_snapshot
 
-```text
-distribution_order_summary
-```
+## Vai trò
 
----
-
-# Điều này giúp:
-
-```text
-✓ dashboard nhanh
-✓ reporting nhanh
-✓ scale tốt
-```
+Snapshot inventory realtime.
 
 ---
 
-# 13. SYSTEM TABLES
+# dealer_summary
+
+## Vai trò
+
+Dashboard dealer KPIs.
 
 ---
+
+# warehouse_summary
+
+## Vai trò
+
+Dashboard warehouse KPIs.
+
+---
+
+# 15. SYSTEM TABLES
 
 # activity_logs
 
@@ -981,45 +1059,37 @@ Audit logs.
 
 ## Vai trò
 
-Lưu validation history.
+Validation history.
 
 ---
 
 # Ví dụ
 
 ```text
-Dealer vượt hạn mức
+dealer vượt hạn mức
+reserve failed
+expired batch
 ```
 
 ---
 
-# Hoặc:
+# 16. CONCURRENCY STRATEGY
+
+## Cực kỳ quan trọng
+
+---
+
+# Vì inventory system dễ bị:
 
 ```text
-batch expired
+race conditions
 ```
-
----
-
-# 14. CONCURRENCY STRATEGY
-
----
-
-# Đây là phần rất quan trọng.
-
----
-
-# Vì inventory systems rất dễ race condition.
 
 ---
 
 # Ví dụ
 
-2 orders cùng reserve:
-
-```text
-batch cuối cùng
-```
+2 orders cùng reserve batch cuối.
 
 ---
 
@@ -1031,43 +1101,25 @@ oversell
 
 ---
 
-# Giải pháp
+# FLOW CHUẨN
 
-```sql
+```text
+BEGIN TRANSACTION
+↓
+check inventory
+↓
 SELECT ... FOR UPDATE
-```
-
----
-
-# Và reserve phải chạy trong:
-
-```text
-database transaction
-```
-
----
-
-# Flow đúng
-
-```text
-BEGIN
 ↓
-check stock
+reserve inventory
 ↓
-lock rows
-↓
-reserve
-↓
-update available
+update batch
 ↓
 COMMIT
 ```
 
 ---
 
-# 15. STATE MACHINE
-
----
+# 17. STATE MACHINE
 
 # ORDER STATES
 
@@ -1094,20 +1146,20 @@ business workflow states
 
 ---
 
-# Không còn là:
+# KHÔNG còn là:
 
 ```text
-simple Woo order status
+simple Woo statuses
 ```
 
 ---
 
-# 16. KẾT LUẬN
+# 18. KẾT LUẬN
 
-Hệ thống này:
+Đây KHÔNG còn là:
 
 ```text
-KHÔNG phải WooCommerce plugin thông thường
+WooCommerce plugin
 ```
 
 ---
@@ -1115,28 +1167,28 @@ KHÔNG phải WooCommerce plugin thông thường
 # MÀ là:
 
 ```text
-Distribution ERP Platform
+Production-grade Distribution ERP Architecture
 ```
 
 ---
 
-# WooCommerce chỉ là:
+# WooCommerce
 
 ```text
-commerce foundation layer
+Commerce Foundation Layer
 ```
 
 ---
 
-# Custom Distribution Plugin mới là:
+# Distribution Plugin
 
 ```text
-business operational engine
+Business Operational Engine
 ```
 
 ---
 
-# Đây là kiến trúc phù hợp để scale:
+# Kiến trúc này phù hợp để scale:
 
 ```text
 10k–100k orders/month
