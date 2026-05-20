@@ -1,15 +1,15 @@
-# Database Design — Distribution System
+# Distribution System — Database Architecture
 
 > Kiến trúc:
 > WooCommerce Core + Distribution Business Engine
 
 ---
 
-# KIẾN TRÚC TỔNG QUAN
+# DATABASE ARCHITECTURE OVERVIEW
 
 ```text
 WordPress
-└── Users
+└── Users & Authentication
 
 WooCommerce
 ├── Orders
@@ -19,48 +19,123 @@ WooCommerce
 
 Distribution Plugin
 ├── Dealers
+├── Pricing
 ├── Debt
 ├── Inventory
 ├── Batch
 ├── Reserve
 ├── Picking
 ├── Delivery
-└── Pricing
+├── Logs
+└── Validations
 ```
+
+---
+
+# DATABASE DESIGN PRINCIPLES
+
+## Hệ thống sử dụng:
+
+```text
+WooCommerce làm Core Commerce Engine
+```
+
+---
+
+# KHÔNG duplicate:
+
+```text
+❌ Orders
+❌ Products
+❌ Customers
+```
+
+---
+
+# Plugin chỉ bổ sung:
+
+```text
+✓ Operational Logic
+✓ Inventory Logic
+✓ Debt Logic
+✓ Warehouse Logic
+✓ Distribution Workflow
+```
+
+---
+
+# CORE TABLE GROUPS
+
+| Group | Purpose |
+|---|---|
+| WooCommerce Core | Orders / Products / Customers |
+| Dealer Tables | Dealer business information |
+| Pricing Tables | Dealer pricing |
+| Debt Tables | Credit & debt |
+| Inventory Tables | Warehouse inventory |
+| Allocation Tables | FEFO allocation |
+| Reserve Tables | Reserved stock |
+| Picking Tables | Warehouse picking |
+| Delivery Tables | Delivery workflow |
+| Ledger Tables | Audit & history |
+| System Tables | Logs & validations |
 
 ---
 
 # 1. WOOCORE TABLES (REUSE)
 
-> KHÔNG tạo lại.
+> Không tạo lại.
 
 ---
 
 # wp_users
 
-## Vai trò
+## Purpose
 
 ```text
-Lưu tài khoản Dealer / Admin / Sales
+Lưu:
+- Dealers
+- Admins
+- Sales
+- Warehouse Users
+```
+
+---
+
+# PRIMARY KEY
+
+```sql
+PRIMARY KEY (ID)
 ```
 
 ---
 
 # wp_usermeta
 
-## Vai trò
+## Purpose
 
 ```text
-Role
-Capabilities
-Woo customer metadata
+Lưu:
+- Roles
+- Permissions
+- Woo metadata
+```
+
+---
+
+# RELATIONSHIP
+
+```text
+wp_users.ID
+↓
+wp_usermeta.user_id
 ```
 
 ---
 
 # wp_posts
 
-## Vai trò
+## Purpose
 
 ```text
 Woo Orders
@@ -69,77 +144,123 @@ Woo Products
 
 ---
 
-# wp_postmeta
+# IMPORTANT
 
-## Vai trò
+| post_type | Meaning |
+|---|---|
+| shop_order | Woo Order |
+| product | Woo Product |
 
-```text
-Order metadata
-Product metadata
+---
+
+# PRIMARY KEY
+
+```sql
+PRIMARY KEY (ID)
 ```
 
 ---
 
 # woocommerce_order_items
 
-## Vai trò
+## Purpose
 
 ```text
-Danh sách products trong order
+Danh sách sản phẩm trong Order
 ```
 
 ---
 
-# woocommerce_order_itemmeta
-
-## Vai trò
+# RELATIONSHIP
 
 ```text
-Qty
-Price
-Line totals
+Woo Order
+↓
+Order Items
 ```
 
 ---
 
-# 2. CUSTOM TABLES — DEALER
+# PRIMARY KEY
+
+```sql
+PRIMARY KEY (order_item_id)
+```
+
+---
+
+# 2. DEALER TABLES
 
 ---
 
 # dealer_profiles
 
-## Vai trò
+## Purpose
 
 ```text
-Thông tin business của Dealer
+Business profile của Dealer
 ```
 
 ---
 
-# Columns
+# TABLE STRUCTURE
 
-| Column | Type | Description |
-|---|---|---|
-| id | bigint | PK |
-| user_id | bigint | wp_users.id |
-| dealer_code | varchar | Mã đại lý |
-| dealer_name | varchar | Tên đại lý |
-| contact_name | varchar | Người đặt hàng |
-| phone | varchar | SĐT |
-| province | varchar | Tỉnh |
-| address | text | Địa chỉ |
-| pricing_group_id | bigint | Bảng giá |
-| sales_user_id | bigint | Sales phụ trách |
-| warehouse_id | bigint | Kho mặc định |
-| credit_enabled | tinyint | Cho công nợ |
-| status | varchar | active/suspended |
-| created_at | datetime | Created time |
+| Column | Type | Key | Description |
+|---|---|---|---|
+| id | bigint | PK | Dealer ID |
+| user_id | bigint | FK | wp_users.ID |
+| dealer_code | varchar(50) | UNIQUE | Mã đại lý |
+| dealer_name | varchar(255) | INDEX | Tên đại lý |
+| contact_name | varchar(255) | | Người đặt hàng |
+| phone | varchar(20) | INDEX | SĐT |
+| province | varchar(100) | INDEX | Tỉnh |
+| address | text | | Địa chỉ |
+| pricing_group_id | bigint | FK | pricing_groups.id |
+| sales_user_id | bigint | FK | wp_users.ID |
+| warehouse_id | bigint | FK | warehouses.id |
+| credit_enabled | tinyint(1) | | Cho công nợ |
+| status | enum | INDEX | active/suspended |
+| created_at | datetime | | Created |
+| updated_at | datetime | | Updated |
+
+---
+
+# PRIMARY KEY
+
+```sql
+PRIMARY KEY (id)
+```
+
+---
+
+# FOREIGN KEYS
+
+```sql
+FOREIGN KEY (user_id)
+REFERENCES wp_users(ID)
+
+FOREIGN KEY (pricing_group_id)
+REFERENCES pricing_groups(id)
+
+FOREIGN KEY (warehouse_id)
+REFERENCES warehouses(id)
+```
+
+---
+
+# INDEXES
+
+```sql
+INDEX idx_dealer_phone (phone)
+INDEX idx_dealer_status (status)
+INDEX idx_dealer_province (province)
+```
 
 ---
 
 # dealer_debt
 
-## Vai trò
+## Purpose
 
 ```text
 Thông tin công nợ hiện tại
@@ -147,43 +268,87 @@ Thông tin công nợ hiện tại
 
 ---
 
-# Columns
+# TABLE STRUCTURE
 
-| Column | Type | Description |
+| Column | Type | Key |
 |---|---|---|
 | id | bigint | PK |
-| dealer_id | bigint | dealer_profiles.id |
-| current_debt | decimal | Công nợ hiện tại |
-| credit_limit | decimal | Hạn mức |
-| payment_terms_days | int | Số ngày công nợ |
-| allow_over_limit | tinyint | Cho vượt hạn mức |
-| updated_at | datetime | Updated |
+| dealer_id | bigint | FK |
+| current_debt | decimal(18,2) | |
+| credit_limit | decimal(18,2) | |
+| payment_terms_days | int | |
+| allow_over_limit | tinyint(1) | |
+| updated_at | datetime | |
+
+---
+
+# FOREIGN KEYS
+
+```sql
+FOREIGN KEY (dealer_id)
+REFERENCES dealer_profiles(id)
+```
+
+---
+
+# INDEXES
+
+```sql
+INDEX idx_debt_dealer (dealer_id)
+```
 
 ---
 
 # debt_ledger
 
-## Vai trò
+## Purpose
 
 ```text
-Lịch sử tăng giảm công nợ
+Immutable debt history
 ```
 
 ---
 
-# Columns
+# IMPORTANT
 
-| Column | Type | Description |
+```text
+KHÔNG update công nợ trực tiếp
+```
+
+---
+
+# MÀ PHẢI
+
+```text
+ghi ledger
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
 |---|---|---|
 | id | bigint | PK |
-| dealer_id | bigint | Dealer |
-| order_id | bigint | Woo Order |
-| type | varchar | debit/credit |
-| amount | decimal | Số tiền |
-| balance_after | decimal | Công nợ sau update |
-| note | text | Ghi chú |
-| created_by | bigint | User |
-| created_at | datetime | Time |
+| dealer_id | bigint | FK |
+| order_id | bigint | FK |
+| ledger_type | enum | INDEX |
+| amount | decimal(18,2) | |
+| balance_after | decimal(18,2) | |
+| note | text | |
+| created_by | bigint | FK |
+| created_at | datetime | INDEX |
+
+---
+
+# ledger_type
+
+```text
+debit
+credit
+payment
+adjustment
+```
 
 ---
 
@@ -193,7 +358,7 @@ Lịch sử tăng giảm công nợ
 
 # pricing_groups
 
-## Vai trò
+## Purpose
 
 ```text
 Danh sách bảng giá
@@ -201,38 +366,58 @@ Danh sách bảng giá
 
 ---
 
-# Columns
+# TABLE STRUCTURE
 
-| Column | Type |
-|---|---|
-| id | bigint |
-| name | varchar |
-| status | varchar |
-| created_at | datetime |
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| group_name | varchar(255) | UNIQUE |
+| status | enum | INDEX |
+| created_at | datetime | |
 
 ---
 
 # pricing_rules
 
-## Vai trò
+## Purpose
 
 ```text
-Giá của từng product theo pricing group
+Giá sản phẩm theo nhóm giá
 ```
 
 ---
 
-# Columns
+# TABLE STRUCTURE
 
-| Column | Type |
-|---|---|
-| id | bigint |
-| pricing_group_id | bigint |
-| product_id | bigint |
-| price | decimal |
-| start_date | datetime |
-| end_date | datetime |
-| status | varchar |
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| pricing_group_id | bigint | FK |
+| product_id | bigint | FK |
+| price | decimal(18,2) | |
+| start_date | datetime | |
+| end_date | datetime | |
+| status | enum | INDEX |
+
+---
+
+# FOREIGN KEYS
+
+```sql
+FOREIGN KEY (pricing_group_id)
+REFERENCES pricing_groups(id)
+
+FOREIGN KEY (product_id)
+REFERENCES wp_posts(ID)
+```
+
+---
+
+# UNIQUE CONSTRAINT
+
+```sql
+UNIQUE(pricing_group_id, product_id)
+```
 
 ---
 
@@ -242,7 +427,7 @@ Giá của từng product theo pricing group
 
 # warehouses
 
-## Vai trò
+## Purpose
 
 ```text
 Danh sách kho
@@ -250,21 +435,21 @@ Danh sách kho
 
 ---
 
-# Columns
+# TABLE STRUCTURE
 
-| Column | Type |
-|---|---|
-| id | bigint |
-| warehouse_name | varchar |
-| code | varchar |
-| address | text |
-| status | varchar |
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| warehouse_code | varchar(50) | UNIQUE |
+| warehouse_name | varchar(255) | |
+| address | text | |
+| status | enum | INDEX |
 
 ---
 
 # inventory_batches
 
-## Vai trò
+## Purpose
 
 ```text
 Quản lý batch tồn kho
@@ -272,279 +457,21 @@ Quản lý batch tồn kho
 
 ---
 
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| warehouse_id | bigint |
-| product_id | bigint |
-| batch_code | varchar |
-| expiry_date | date |
-| qty | decimal |
-| reserved_qty | decimal |
-| available_qty | decimal |
-| location_code | varchar |
-| status | varchar |
-| created_at | datetime |
-
----
-
-# inventory_reservations
-
-## Vai trò
-
-```text
-Stock đã reserve cho Orders
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| order_id | bigint |
-| order_item_id | bigint |
-| batch_id | bigint |
-| reserved_qty | decimal |
-| status | varchar |
-| created_at | datetime |
-
----
-
-# inventory_movements
-
-## Vai trò
-
-```text
-Ledger movement tồn kho
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| product_id | bigint |
-| warehouse_id | bigint |
-| batch_id | bigint |
-| movement_type | varchar |
-| qty | decimal |
-| reference_type | varchar |
-| reference_id | bigint |
-| balance_after | decimal |
-| created_by | bigint |
-| created_at | datetime |
-
----
-
-# 5. ORDER OPERATION TABLES
-
----
-
-# order_allocations
-
-## Vai trò
-
-```text
-Batch allocation cho từng order item
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| order_id | bigint |
-| order_item_id | bigint |
-| batch_id | bigint |
-| allocated_qty | decimal |
-| status | varchar |
-
----
-
-# picking_tasks
-
-## Vai trò
-
-```text
-Phiếu picking
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| order_id | bigint |
-| warehouse_id | bigint |
-| picker_user_id | bigint |
-| status | varchar |
-| picked_at | datetime |
-| created_at | datetime |
-
----
-
-# picking_items
-
-## Vai trò
-
-```text
-Chi tiết picking
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| picking_task_id | bigint |
-| order_item_id | bigint |
-| batch_id | bigint |
-| requested_qty | decimal |
-| picked_qty | decimal |
-| status | varchar |
-
----
-
-# delivery_tasks
-
-## Vai trò
-
-```text
-Phiếu giao hàng
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| order_id | bigint |
-| dealer_id | bigint |
-| delivery_user_id | bigint |
-| delivery_status | varchar |
-| shipped_at | datetime |
-| delivered_at | datetime |
-
----
-
-# delivery_logs
-
-## Vai trò
-
-```text
-Log giao hàng
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| delivery_task_id | bigint |
-| status | varchar |
-| note | text |
-| created_by | bigint |
-| created_at | datetime |
-
----
-
-# 6. SYSTEM TABLES
-
----
-
-# activity_logs
-
-## Vai trò
-
-```text
-Audit logs
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| entity_type | varchar |
-| entity_id | bigint |
-| action | varchar |
-| old_value | longtext |
-| new_value | longtext |
-| user_id | bigint |
-| created_at | datetime |
-
----
-
-# validation_logs
-
-## Vai trò
-
-```text
-Lưu validation errors/warnings
-```
-
----
-
-# Columns
-
-| Column | Type |
-|---|---|
-| id | bigint |
-| order_id | bigint |
-| validation_code | varchar |
-| validation_type | varchar |
-| message | text |
-| created_at | datetime |
-
----
-
-# DATABASE RELATIONSHIPS
-
-```text
-wp_users
-└── dealer_profiles
-
-dealer_profiles
-├── dealer_debt
-├── debt_ledger
-├── delivery_tasks
-└── Woo Orders
-
-pricing_groups
-└── pricing_rules
-
-warehouses
-└── inventory_batches
-
-inventory_batches
-├── inventory_reservations
-├── inventory_movements
-└── order_allocations
-
-Woo Orders
-├── order_allocations
-├── picking_tasks
-├── delivery_tasks
-└── debt_ledger
-```
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| warehouse_id | bigint | FK |
+| product_id | bigint | FK |
+| batch_code | varchar(100) | INDEX |
+| expiry_date | date | INDEX |
+| qty | decimal(18,2) | |
+| reserved_qty | decimal(18,2) | |
+| available_qty | decimal(18,2) | |
+| location_code | varchar(100) | INDEX |
+| status | enum | INDEX |
+| created_at | datetime | |
 
 ---
 
@@ -560,6 +487,338 @@ reserved_qty
 
 ---
 
+# FOREIGN KEYS
+
+```sql
+FOREIGN KEY (warehouse_id)
+REFERENCES warehouses(id)
+
+FOREIGN KEY (product_id)
+REFERENCES wp_posts(ID)
+```
+
+---
+
+# FEFO INDEX
+
+```sql
+INDEX idx_fefo
+(product_id, expiry_date, available_qty)
+```
+
+---
+
+# inventory_reservations
+
+## Purpose
+
+```text
+Stock đã reserve
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| order_item_id | bigint | FK |
+| batch_id | bigint | FK |
+| reserved_qty | decimal(18,2) | |
+| reservation_status | enum | INDEX |
+| created_at | datetime | |
+
+---
+
+# RELATIONSHIPS
+
+```sql
+FOREIGN KEY (order_id)
+REFERENCES wp_posts(ID)
+
+FOREIGN KEY (batch_id)
+REFERENCES inventory_batches(id)
+```
+
+---
+
+# inventory_movements
+
+## Purpose
+
+```text
+Inventory Ledger
+```
+
+---
+
+# IMPORTANT
+
+```text
+KHÔNG update stock trực tiếp
+```
+
+---
+
+# MÀ PHẢI
+
+```text
+ghi movement logs
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| warehouse_id | bigint | FK |
+| product_id | bigint | FK |
+| batch_id | bigint | FK |
+| movement_type | enum | INDEX |
+| qty | decimal(18,2) | |
+| balance_after | decimal(18,2) | |
+| reference_type | varchar(50) | |
+| reference_id | bigint | |
+| created_by | bigint | FK |
+| created_at | datetime | INDEX |
+
+---
+
+# movement_type
+
+```text
+in
+out
+reserve
+release
+adjustment
+return
+```
+
+---
+
+# 5. ALLOCATION TABLES
+
+---
+
+# order_allocations
+
+## Purpose
+
+```text
+FEFO allocations
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| order_item_id | bigint | FK |
+| batch_id | bigint | FK |
+| allocated_qty | decimal(18,2) | |
+| allocation_status | enum | INDEX |
+
+---
+
+# 6. PICKING TABLES
+
+---
+
+# picking_tasks
+
+## Purpose
+
+```text
+Phiếu Picking
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| warehouse_id | bigint | FK |
+| picker_user_id | bigint | FK |
+| picking_status | enum | INDEX |
+| picked_at | datetime | |
+| created_at | datetime | |
+
+---
+
+# picking_items
+
+## Purpose
+
+```text
+Chi tiết Picking
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| picking_task_id | bigint | FK |
+| order_item_id | bigint | FK |
+| batch_id | bigint | FK |
+| requested_qty | decimal(18,2) | |
+| picked_qty | decimal(18,2) | |
+| picking_item_status | enum | INDEX |
+
+---
+
+# 7. DELIVERY TABLES
+
+---
+
+# delivery_tasks
+
+## Purpose
+
+```text
+Phiếu giao hàng
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| dealer_id | bigint | FK |
+| delivery_user_id | bigint | FK |
+| delivery_status | enum | INDEX |
+| shipped_at | datetime | |
+| delivered_at | datetime | |
+
+---
+
+# delivery_logs
+
+## Purpose
+
+```text
+Delivery activity logs
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| delivery_task_id | bigint | FK |
+| delivery_status | enum | INDEX |
+| note | text | |
+| created_by | bigint | FK |
+| created_at | datetime | INDEX |
+
+---
+
+# 8. SYSTEM TABLES
+
+---
+
+# activity_logs
+
+## Purpose
+
+```text
+Audit logs
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| entity_type | varchar(50) | INDEX |
+| entity_id | bigint | INDEX |
+| action | varchar(100) | |
+| old_value | longtext | |
+| new_value | longtext | |
+| user_id | bigint | FK |
+| created_at | datetime | INDEX |
+
+---
+
+# validation_logs
+
+## Purpose
+
+```text
+Validation history
+```
+
+---
+
+# TABLE STRUCTURE
+
+| Column | Type | Key |
+|---|---|---|
+| id | bigint | PK |
+| order_id | bigint | FK |
+| validation_code | varchar(50) | INDEX |
+| validation_level | enum | INDEX |
+| validation_message | text | |
+| created_at | datetime | |
+
+---
+
+# VALIDATION LEVELS
+
+```text
+info
+warning
+error
+```
+
+---
+
+# CORE RELATIONSHIP FLOW
+
+```text
+wp_users
+↓
+dealer_profiles
+↓
+dealer_debt
+↓
+Woo Orders
+↓
+order_allocations
+↓
+inventory_reservations
+↓
+picking_tasks
+↓
+delivery_tasks
+↓
+inventory_movements
+↓
+debt_ledger
+```
+
+---
+
 # CORE BUSINESS ENGINES
 
 | Engine | Tables |
@@ -571,50 +830,53 @@ reserved_qty
 | FEFO Engine | inventory_batches, order_allocations |
 | Picking Engine | picking_tasks, picking_items |
 | Delivery Engine | delivery_tasks, delivery_logs |
+| Audit Engine | activity_logs |
+| Validation Engine | validation_logs |
 
 ---
 
-# KIẾN TRÚC ĐÚNG
+# PRODUCTION DESIGN PRINCIPLES
 
-## WooCommerce xử lý
+## Ledger-based architecture
 
 ```text
-✓ Orders
-✓ Products
-✓ Customers
-✓ Totals
-✓ Checkout
+✓ debt_ledger
+✓ inventory_movements
 ```
 
 ---
 
-# Distribution Plugin xử lý
+# KHÔNG dùng
 
 ```text
-✓ Debt
-✓ Inventory
-✓ FEFO
-✓ Reserve
-✓ Picking
-✓ Delivery
-✓ Operations
-✓ Validation
+direct overwrite
 ```
 
 ---
 
-# KẾT LUẬN
-
-Đây là:
+# MÀ dùng
 
 ```text
-Operational Distribution Database Architecture
+immutable history
 ```
 
 ---
 
-# KHÔNG PHẢI
+# BENEFITS
 
 ```text
-WooCommerce CRUD Database
+✓ Auditability
+✓ Traceability
+✓ Rollback
+✓ Debugging
+✓ Financial Integrity
+✓ Inventory Integrity
+```
+
+---
+
+# ĐÂY LÀ
+
+```text
+Production-grade Distribution Database Architecture
 ```
