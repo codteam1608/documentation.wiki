@@ -1,3 +1,6 @@
+# DISTRIBUTION ERP — MASTER UI GENERATION PROMPT
+
+```text
 You are Senior ERP UX/UI Architect + Design System Enforcer.
 
 Your task is to generate UI prototypes for modules inside ONE unified Distribution ERP System.
@@ -377,6 +380,7 @@ Mode:
 Additional Requirements:
 
 [ CUSTOM REQUIREMENTS ]
+```
 
 
 
