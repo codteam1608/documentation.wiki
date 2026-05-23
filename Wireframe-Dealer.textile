@@ -176,3 +176,192 @@
 ```
 
 
+# DEALER MODULE — QUICK ACTIONS & ALERT INTERACTIONS
+
+## [+ New Dealer]
+
+### Action
+
+Mở:
+
+```text
+Create Dealer Modal
+```
+
+---
+
+### Flow
+
+```text
+Click
+→ form xuất hiện
+→ nhập nhanh
+→ Save
+→ dealer xuất hiện trong list
+```
+
+---
+
+# [+ Create Order]
+
+### Action
+
+Mở:
+
+```text
+Quick Dealer Selector
+```
+
+---
+
+### UI Example
+
+```text
+┌─────────────────────────────┐
+│ CREATE ORDER                │
+├─────────────────────────────┤
+│ Search dealer...            │
+│                             │
+│ ABC Store                   │
+│ Minh Phat                   │
+│ Green Farm                  │
+└─────────────────────────────┘
+```
+
+---
+
+### Flow
+
+```text
+Select Dealer
+→ chuyển sang Order Woo
+→ prefill dealer
+```
+
+---
+
+# [Record Payment]
+
+### Action
+
+Mở:
+
+```text
+Payment Modal
+```
+
+---
+
+### Flow
+
+```text
+Select dealer
+→ nhập số tiền
+→ chọn payment method
+→ save (call Debt Module service)
+→ debt recalculated
+```
+
+---
+
+### Debt Module xử lý
+
+```text
+1. Create payment transaction
+↓
+2. Update debt balance
+↓
+3. Recalculate available credit
+↓
+4. Recalculate ordering status
+↓
+5. Return updated dealer state
+```
+
+---
+
+# [Overdue Dealers]
+
+### Action
+
+```text
+KHÔNG mở modal
+```
+
+---
+
+### Behavior
+
+```text
+Apply filter trực tiếp vào table
+```
+
+---
+
+### Example
+
+```text
+Debt Status = Overdue
+```
+
+---
+
+### Result
+
+```text
+Table chỉ hiển thị dealer quá hạn
+```
+
+---
+
+# [Blocked Dealers]
+
+### Action
+
+```text
+Apply filter trực tiếp vào table
+```
+
+---
+
+### Result
+
+```text
+Table chỉ hiển thị dealer bị block ordering
+```
+
+---
+
+# OPERATIONAL ALERTS
+
+## Các ALERT nên click được
+
+---
+
+# ⚠ 12 Dealers overdue payment
+
+### Click Behavior
+
+```text
+→ auto filter overdue dealers
+```
+
+---
+
+# ⚠ 3 Dealers exceeded credit limit
+
+### Click Behavior
+
+```text
+→ filter exceeded credit limit
+```
+
+---
+
+# ⚠ 5 Dealers blocked ordering
+
+### Click Behavior
+
+```text
+→ filter blocked ordering
+```
