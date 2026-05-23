@@ -176,9 +176,18 @@
 ```
 
 
-# DEALER MODULE — QUICK ACTIONS & ALERT INTERACTIONS
+# DEALER MODULE — MVP  
+# QUICK ACTIONS & ALERT WORKFLOW
 
-## [+ New Dealer]
+---
+
+# 1. QUICK ACTIONS
+
+Quick Actions giúp operator thao tác nhanh mà không cần đi qua nhiều màn hình.
+
+---
+
+## 1.1 [+ New Dealer]
 
 ### Action
 
@@ -190,19 +199,19 @@ Create Dealer Modal
 
 ---
 
-### Flow
+### Workflow
 
 ```text
 Click
-→ form xuất hiện
-→ nhập nhanh
+→ Form xuất hiện
+→ Nhập thông tin dealer
 → Save
-→ dealer xuất hiện trong list
+→ Dealer xuất hiện trong list
 ```
 
 ---
 
-# [+ Create Order]
+## 1.2 [+ Create Order]
 
 ### Action
 
@@ -230,17 +239,17 @@ Quick Dealer Selector
 
 ---
 
-### Flow
+### Workflow
 
 ```text
 Select Dealer
-→ chuyển sang Order Woo
-→ prefill dealer
+→ Chuyển sang Order Woo
+→ Prefill Dealer
 ```
 
 ---
 
-# [Record Payment]
+## 1.3 [Record Payment]
 
 ### Action
 
@@ -252,14 +261,15 @@ Payment Modal
 
 ---
 
-### Flow
+### Workflow
 
 ```text
 Select dealer
-→ nhập số tiền
-→ chọn payment method
-→ save (call Debt Module service)
-→ debt recalculated
+→ Nhập số tiền
+→ Chọn payment method
+→ Save
+→ Call Debt Module service
+→ Debt recalculated
 ```
 
 ---
@@ -280,7 +290,7 @@ Select dealer
 
 ---
 
-# [Overdue Dealers]
+## 1.4 [Overdue Dealers]
 
 ### Action
 
@@ -314,7 +324,7 @@ Table chỉ hiển thị dealer quá hạn
 
 ---
 
-# [Blocked Dealers]
+## 1.5 [Blocked Dealers]
 
 ### Action
 
@@ -332,36 +342,46 @@ Table chỉ hiển thị dealer bị block ordering
 
 ---
 
-# OPERATIONAL ALERTS
+# 2. OPERATIONAL ALERTS
 
-## Các ALERT nên click được
+Operational Alerts giúp operator nhìn thấy ngay các vấn đề cần xử lý.
 
 ---
 
-# ⚠ 12 Dealers overdue payment
+## IMPORTANT
 
-### Click Behavior
+Tất cả alerts:
 
 ```text
-→ auto filter overdue dealers
+PHẢI click được
 ```
 
 ---
 
-# ⚠ 3 Dealers exceeded credit limit
+## 2.1 ⚠ 12 Dealers overdue payment
 
 ### Click Behavior
 
 ```text
-→ filter exceeded credit limit
+→ Auto filter overdue dealers
 ```
 
 ---
 
-# ⚠ 5 Dealers blocked ordering
+## 2.2 ⚠ 3 Dealers exceeded credit limit
 
 ### Click Behavior
 
 ```text
-→ filter blocked ordering
+→ Filter exceeded credit limit
+```
+
+---
+
+## 2.3 ⚠ 5 Dealers blocked ordering
+
+### Click Behavior
+
+```text
+→ Filter blocked ordering
 ```
