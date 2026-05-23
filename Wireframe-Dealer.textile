@@ -1,3 +1,20 @@
+# DEALER MODULE — MVP — DESKTOP
+
+> Operational-first ERP UI  
+> Focus:
+>
+> - Quản lý dealer nhanh
+> - Tạo order nhanh
+> - Kiểm tra công nợ nhanh
+> - Xử lý operational nhanh
+>
+> Không phải dashboard analytics.
+
+---
+
+# GLOBAL LAYOUT
+
+```text
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ SIDEBAR                                                                                     USER ▼         │
 │────────────────────────────────────────────────────────────────────────────────────────────────────────────│
@@ -42,3 +59,118 @@
 │ Page 1 of 12                                                                                  ← 1 2 3 →    │
 │                                                                                                              │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+# ACTION MENU (KHI CLICK [⋮])
+
+```text
+┌─────────────────────────┐
+│ View Dealer Details     │
+│ Create Order            │
+│ Record Payment          │
+│ View Debt               │
+│ Suspend Ordering        │
+│ Block Dealer            │
+│ Edit Dealer             │
+└─────────────────────────┘
+```
+
+---
+
+# DEALER DETAIL DRAWER (RIGHT SIDE)
+
+```text
+┌──────────────────────────────────────┐
+│ DEALER DETAILS                       │
+├──────────────────────────────────────┤
+│ Dealer: ABC Store                    │
+│ Code: D001                           │
+│ Phone: 0901234567                    │
+│ Region: Hanoi                        │
+│ Sales Owner: Nguyen Van A            │
+│                                      │
+│────────────────────────────────────│
+│ Pricing Group: Gold                  │
+│ Credit Limit: 100M                   │
+│ Current Debt: 85M                    │
+│ Available Credit: 15M                │
+│ Payment Terms: 30 days               │
+│ Ordering Status: ENABLED             │
+│                                      │
+│────────────────────────────────────│
+│ Recent Orders                        │
+│ #ORD-1021   12M   Delivered          │
+│ #ORD-1018   8M    Picking            │
+│                                      │
+│────────────────────────────────────│
+│ Recent Payments                      │
+│ 5M - 2026-05-20                      │
+│ 10M - 2026-05-10                     │
+│                                      │
+│────────────────────────────────────│
+│ ⚠ No overdue debt                    │
+│                                      │
+│────────────────────────────────────│
+│ [Create Order]                       │
+│ [Record Payment]                     │
+│ [Suspend Ordering]                   │
+└──────────────────────────────────────┘
+```
+
+---
+
+# CREATE / EDIT DEALER MODAL
+
+```text
+┌──────────────────────────────────────────────┐
+│ CREATE DEALER                               │
+├──────────────────────────────────────────────┤
+│ Dealer Name                                 │
+│ [________________________________________]  │
+│                                              │
+│ Phone                                        │
+│ [________________________________________]  │
+│                                              │
+│ Province                                     │
+│ [____________________▼]                     │
+│                                              │
+│ Address                                      │
+│ [________________________________________]  │
+│                                              │
+│ Sales Owner                                  │
+│ [____________________▼]                     │
+│                                              │
+│ Pricing Group                                │
+│ [Gold ▼]                                     │
+│                                              │
+│ Credit Limit                                 │
+│ [100000000]                                  │
+│                                              │
+│ Payment Terms                                │
+│ [30 days ▼]                                  │
+│                                              │
+│ Ordering Enabled                             │
+│ [✓]                                          │
+│                                              │
+│────────────────────────────────────────────│
+│                           [Cancel] [Save]   │
+└──────────────────────────────────────────────┘
+```
+
+---
+
+# MVP UX PRINCIPLES
+
+```text
+✓ operational-first
+✓ minimal clicks
+✓ compact ERP layout
+✓ high information density
+✓ quick actions priority
+✓ low-tech usability
+✓ no analytics dashboard
+✓ no decorative widgets
+✓ workflow-first UX
+```
