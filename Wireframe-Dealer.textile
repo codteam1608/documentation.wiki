@@ -176,30 +176,23 @@
 ```
 
 
-# DEALER MODULE — MVP  
-# QUICK ACTIONS & ALERT WORKFLOW
+# DEALER MODULE — MVP
 
----
-
-# 1. QUICK ACTIONS
+## QUICK ACTIONS
 
 Quick Actions giúp operator thao tác nhanh mà không cần đi qua nhiều màn hình.
 
 ---
 
-## 1.1 [+ New Dealer]
+### [+ New Dealer]
 
-### Action
-
-Mở:
+**Open**
 
 ```text
 Create Dealer Modal
 ```
 
----
-
-### Workflow
+**Workflow**
 
 ```text
 Click
@@ -211,19 +204,15 @@ Click
 
 ---
 
-## 1.2 [+ Create Order]
+### [+ Create Order]
 
-### Action
-
-Mở:
+**Open**
 
 ```text
 Quick Dealer Selector
 ```
 
----
-
-### UI Example
+**UI Example**
 
 ```text
 ┌─────────────────────────────┐
@@ -237,9 +226,7 @@ Quick Dealer Selector
 └─────────────────────────────┘
 ```
 
----
-
-### Workflow
+**Workflow**
 
 ```text
 Select Dealer
@@ -249,19 +236,15 @@ Select Dealer
 
 ---
 
-## 1.3 [Record Payment]
+### [Record Payment]
 
-### Action
-
-Mở:
+**Open**
 
 ```text
 Payment Modal
 ```
 
----
-
-### Workflow
+**Workflow**
 
 ```text
 Select dealer
@@ -272,116 +255,64 @@ Select dealer
 → Debt recalculated
 ```
 
----
-
-### Debt Module xử lý
+**Debt Module xử lý**
 
 ```text
 1. Create payment transaction
-↓
 2. Update debt balance
-↓
 3. Recalculate available credit
-↓
 4. Recalculate ordering status
-↓
 5. Return updated dealer state
 ```
 
 ---
 
-## 1.4 [Overdue Dealers]
+### [Overdue Dealers]
 
-### Action
+**Behavior**
 
 ```text
 KHÔNG mở modal
+→ Apply filter trực tiếp vào table
+→ Chỉ hiển thị dealer quá hạn
 ```
 
 ---
 
-### Behavior
+### [Blocked Dealers]
+
+**Behavior**
 
 ```text
 Apply filter trực tiếp vào table
+→ Chỉ hiển thị dealer bị block ordering
 ```
 
 ---
 
-### Example
+# OPERATIONAL ALERTS
+
+## ⚠ 12 Dealers overdue payment
 
 ```text
-Debt Status = Overdue
-```
-
----
-
-### Result
-
-```text
-Table chỉ hiển thị dealer quá hạn
-```
-
----
-
-## 1.5 [Blocked Dealers]
-
-### Action
-
-```text
-Apply filter trực tiếp vào table
-```
-
----
-
-### Result
-
-```text
-Table chỉ hiển thị dealer bị block ordering
-```
-
----
-
-# 2. OPERATIONAL ALERTS
-
-Operational Alerts giúp operator nhìn thấy ngay các vấn đề cần xử lý.
-
----
-
-## IMPORTANT
-
-Tất cả alerts:
-
-```text
-PHẢI click được
-```
-
----
-
-## 2.1 ⚠ 12 Dealers overdue payment
-
-### Click Behavior
-
-```text
+Click
 → Auto filter overdue dealers
 ```
 
 ---
 
-## 2.2 ⚠ 3 Dealers exceeded credit limit
-
-### Click Behavior
+## ⚠ 3 Dealers exceeded credit limit
 
 ```text
+Click
 → Filter exceeded credit limit
 ```
 
 ---
 
-## 2.3 ⚠ 5 Dealers blocked ordering
-
-### Click Behavior
+## ⚠ 5 Dealers blocked ordering
 
 ```text
+Click
 → Filter blocked ordering
 ```
