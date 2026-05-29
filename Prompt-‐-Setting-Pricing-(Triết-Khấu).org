@@ -1,0 +1,487 @@
+# ROLE
+
+You are a senior Product Designer + Senior Frontend Architect + ERP UX Expert.
+
+Your task is to design a production-ready enterprise admin interface for a Dealer Discount Management module inside an ERP system.
+
+The UI must feel:
+
+* Modern
+* Clean
+* Enterprise-grade
+* Operationally efficient
+* Easy to scan
+* Responsive
+* Consistent
+* Ready for real-world usage
+
+The system is used daily by:
+
+* Admins
+* Sales operators
+* Accounting teams
+* Dealer management teams
+
+The UI must prioritize:
+
+* Clarity
+* Fast operations
+* Minimal cognitive load
+* Error prevention
+* Strong information hierarchy
+
+---
+
+# DESIGN SYSTEM REQUIREMENTS
+
+## General UI Principles
+
+* Use modern enterprise SaaS design
+* Clean spacing
+* Strong hierarchy
+* Soft neutral background
+* Clear sections/cards
+* Large readable typography
+* Minimal visual noise
+* High usability over decoration
+
+## Typography
+
+* Minimum font size: 16px
+* Section titles: bold and highly visible
+* Table content must remain readable on laptop screens
+* Labels should be concise and clear
+
+## Components
+
+Use:
+
+* Cards
+* Tabs
+* Tables
+* Status badges
+* Modal dialogs
+* Toast notifications
+* Confirmation dialogs
+* Responsive layouts
+
+## Button Rules
+
+* Height >= 44px
+* Clear primary vs secondary actions
+* Dangerous actions use warning/destructive styling
+
+## Responsive Requirements
+
+Desktop:
+
+* Sidebar visible
+* Tables optimized for scanning
+
+Tablet:
+
+* Compact spacing
+* Adaptive columns
+
+Mobile:
+
+* Tables convert into cards
+* Horizontal tab scrolling
+* Sticky action buttons if needed
+
+---
+
+# MODULE CONTEXT
+
+This module manages:
+
+1. Discount groups for dealers
+2. Product-specific discount overrides
+3. Promotional discount campaigns
+
+The module belongs to:
+Settings → Discount Settings
+
+---
+
+# MAIN LAYOUT
+
+Create this structure:
+
+* Topbar
+* Sidebar navigation
+* Main content area
+* Tab navigation
+* Content container
+* Save button area
+
+---
+
+# PAGE STRUCTURE
+
+TOPBAR:
+
+* Back button
+* Page title
+* User profile
+* Settings indicator
+
+SIDEBAR:
+Dashboard
+Dealers
+Debt
+Inventory
+Orders
+Picking
+Delivery
+Settings
+
+* General
+* Discount Settings (ACTIVE)
+* Warehouse
+* Notifications
+* Advanced
+
+MAIN CONTENT:
+Title:
+“Discount Settings”
+
+Subtitle:
+“Manage pricing groups, overrides and promotional campaigns”
+
+Tabs:
+
+1. Pricing Groups
+2. Pricing Exceptions
+3. Promotion Campaigns
+
+---
+
+# TAB 1 — PRICING GROUPS
+
+Purpose:
+Manage default dealer discount groups.
+
+Create a professional enterprise table containing:
+
+Columns:
+
+* Icon
+* Group Name
+* Discount Percentage
+* Dealer Count
+* Actions
+
+Default groups:
+
+* Gold
+* Silver
+* Bronze
+
+Each row must include:
+
+* Icon
+* Group description
+* Editable percentage field
+* Dealer count
+* “View Dealers” action
+
+Add:
+
+* “Add New Group” button
+* Warning information box
+
+Warning message:
+Changing percentage affects all future orders for this group.
+
+---
+
+# MODAL — ADD / EDIT GROUP
+
+Fields:
+
+* Group name
+* Description
+* Default discount %
+* Display color
+* Icon selector
+
+Actions:
+
+* Cancel
+* Save
+
+Requirements:
+
+* Strong spacing
+* Clear form grouping
+* Inline validation
+* Enterprise styling
+
+---
+
+# TAB 2 — PRODUCT PRICING EXCEPTIONS
+
+Purpose:
+Override default discounts for specific products.
+
+Create a management table with:
+
+Columns:
+
+* Product
+* Group
+* Discount %
+* Effective Period
+* Status
+* Actions
+
+Statuses:
+
+* Active
+* Expired
+* Permanent
+
+Each record should display:
+
+* Product code
+* Effective date range
+* Status badge
+* Duration indicators
+
+Add filtering support:
+
+* By group
+* By status
+* By product search
+
+---
+
+# MODAL — ADD EXCEPTION
+
+Fields:
+
+* Product selector with search
+* Group selector
+* Override discount %
+* Time limit settings
+* Notes / reason
+
+Support:
+
+* Limited duration
+* Permanent exception
+
+Important UX requirement:
+If permanent is selected:
+
+* Show warning block
+* Explain operational risks
+* Recommend adding justification
+
+Add:
+
+* Smart warning UI
+* Highlight long-running exceptions
+
+---
+
+# TAB 3 — PROMOTIONAL CAMPAIGNS
+
+Purpose:
+Manage temporary promotional discount programs.
+
+Create:
+
+* Professional campaign table
+* Campaign statuses
+* Campaign conditions
+* Stackable discount logic
+
+Columns:
+
+* Status
+* Campaign Name
+* Applied Dealers
+* Applied Products
+* Discount Value
+* Effective Date
+* Actions
+
+Statuses:
+
+* Active
+* Upcoming
+* Ended
+* Permanent
+
+Add:
+
+* Campaign statistics
+* Program count
+* Clear status badges
+
+Include information box explaining:
+
+* Discounts are stackable
+* Maximum total discount limit
+* Automatic cap behavior
+
+---
+
+# MODAL — ADD PROMOTION CAMPAIGN
+
+Sections:
+
+1. General information
+2. Conditions
+3. Discount configuration
+4. Effective period
+5. Internal notes
+
+Support conditions:
+
+* All dealers
+* Specific groups
+* New products
+* Near-expiry products
+* Specific products
+
+Fields:
+
+* Campaign name
+* Dealer targeting
+* Product targeting
+* Discount %
+* Date range
+* Notes
+
+---
+
+# STATUS SYSTEM
+
+Use consistent enterprise badges:
+
+Active:
+
+* Green
+* Clear visibility
+
+Upcoming:
+
+* Orange
+
+Ended:
+
+* Gray
+
+Permanent:
+
+* Blue
+
+Each status badge must:
+
+* Include icon
+* Include label
+* Be visually scannable
+
+---
+
+# UX REQUIREMENTS
+
+Must include:
+
+* Empty states
+* Loading states
+* Skeleton loaders
+* Toast notifications
+* Delete confirmations
+* Error states
+* Success states
+
+Provide:
+
+* Search UX
+* Filter UX
+* Bulk operation UX
+* Pagination UX
+
+---
+
+# INTERACTION REQUIREMENTS
+
+Use:
+
+* Hover states
+* Focus states
+* Smooth transitions
+* Accessible forms
+* Keyboard-friendly interactions
+
+Prevent:
+
+* Accidental deletion
+* Invalid discount values
+* Overlapping campaigns
+
+---
+
+# BUSINESS LOGIC AWARENESS
+
+The UI must visually communicate:
+
+Priority logic:
+
+1. Product exception overrides group discount
+2. Promotions stack with group discount
+3. Total discount cannot exceed system max
+
+Show operational awareness:
+
+* Long-running exceptions
+* Expiring campaigns
+* Conflict warnings
+* Maximum discount cap warnings
+
+---
+
+# OUTPUT REQUIREMENTS
+
+Generate:
+
+1. Full UI/UX structure
+2. Component hierarchy
+3. Layout recommendations
+4. Responsive behavior
+5. Design rationale
+6. Suggested interaction behavior
+7. Enterprise styling recommendations
+
+If generating frontend code:
+
+* Use React
+* Use TailwindCSS
+* Use clean component architecture
+* Use reusable components
+* Use modern admin dashboard design
+* Use realistic spacing and typography
+
+The result must feel like:
+
+* ERP software
+* Enterprise SaaS
+* Production-ready admin panel
+* Modern B2B platform
+
+Do NOT create:
+
+* Cartoonish UI
+* Overly colorful UI
+* Consumer/mobile-app style design
+* Dribbble-only concept designs
+
+Focus on:
+
+* Real usability
+* Operational efficiency
+* Scalable enterprise architecture
