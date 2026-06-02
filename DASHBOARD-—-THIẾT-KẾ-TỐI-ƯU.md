@@ -115,6 +115,7 @@
 
 ```
 Nút [Xem ›] trên mỗi dòng cảnh báo sẽ dẫn đến trang chi tiết của đối tượng cần xử lý.
+```
 # Cụ thể
 
 | Dòng cảnh báo | [Xem ›] dẫn đến đâu? |
@@ -129,4 +130,3 @@ Nút [Xem ›] trên mỗi dòng cảnh báo sẽ dẫn đến trang chi tiết 
 | Dẫn đến nơi có thể hành động | Không dẫn đến trang "chỉ xem". Phải là nơi Admin có thể làm gì đó ngay: thu tiền, kiểm tra lô, tạo phiếu trả. |
 | Giữ nguyên ngữ cảnh | Nếu cảnh báo về đại lý → đến trang đại lý đó. Nếu cảnh báo về sản phẩm → đến trang sản phẩm đó. |
 | Mở đúng tab | Đến trang đại lý thì mở sẵn tab Sổ nợ (nếu là nợ) hoặc tab Hàng đang gửi (nếu là hàng). Đến trang kho thì mở sẵn tab Lô & HSD. |
-```
