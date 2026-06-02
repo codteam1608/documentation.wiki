@@ -113,10 +113,7 @@
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-```
-Nút [Xem ›] trên mỗi dòng cảnh báo sẽ dẫn đến trang chi tiết của đối tượng cần xử lý.
-```
-# Cụ thể
+# Cụ thể Nút [Xem ›] trên mỗi dòng cảnh báo sẽ dẫn đến trang chi tiết của đối tượng cần xử lý.
 
 | Dòng cảnh báo | [Xem ›] dẫn đến đâu? |
 |--------------|----------------------|
