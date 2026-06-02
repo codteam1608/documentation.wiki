@@ -128,3 +128,22 @@ Hiện tại cần tách thành **2 bước nghiệp vụ riêng biệt** để 
 | Đã xuất kho | `[Bắt đầu giao]` | Admin / Shipper |
 | Đang giao | `[Xác nhận đã giao]` | Admin / Shipper |
 | Đã giao | Không có hành động | - |
+
+# RÀ SOÁT LẠI TOÀN BỘ HỆ THỐNG
+
+## Bảng: Tất cả các điểm cập nhật dữ liệu
+
+| Module | Hành động | Kho Tổng | Kho Ảo | Công nợ | Nhật ký |
+|----------|----------|----------|----------|----------|----------|
+| Đơn Hàng | [Xuất kho] - Xuất đủ (Bán hết) | ✅ Trừ | ❌ | ✅ Tăng | ✅ |
+| Đơn Hàng | [Xuất kho] - Xuất đủ (Ký gửi) | ✅ Trừ | ✅ Tăng | ❌ | ✅ |
+| Đơn Hàng | [Xuất kho] - Xuất thiếu (Bán hết) | ✅ Trừ số thực tế | ❌ | ✅ Tăng số thực tế | ✅ |
+| Đơn Hàng | [Xuất kho] - Xuất thiếu (Ký gửi) | ✅ Trừ số thực tế | ✅ Tăng số thực tế | ❌ | ✅ |
+| Đơn Hàng | [Hủy] trước khi xuất kho | ❌ | ❌ | ❌ | ❌ |
+| Kho Hàng | [Nhập kho] | ✅ Tăng | ❌ | ❌ | ✅ |
+| Kho Hàng | [Điều chỉnh tồn kho] | ✅ Sửa | ❌ | ❌ | ✅ |
+| Trả Hàng | [Tạo phiếu trả] | ❌ (chờ nhập kho) | ✅ Giảm | ✅ Giảm | ❌ |
+| Trả Hàng | [Xác nhận nhập kho] | ✅ Tăng | ❌ (đã giảm) | ❌ (đã giảm) | ✅ |
+| Trả Hàng | [Hủy phiếu] | ❌ | ✅ Hoàn tác tăng | ✅ Hoàn tác tăng | ❌ |
+| Đại Lý | [Thu tiền] | ❌ | ❌ | ✅ Giảm | ❌ |
+| Đại Lý | [Xác nhận đã bán] (đối soát ký gửi) | ❌ | ✅ Giảm | ✅ Tăng | ❌ |
