@@ -27,6 +27,7 @@
 
 # RÀ SOÁT LẠI TOÀN BỘ LUỒNG ĐƠN HÀNG
 
+```
 BƯỚC 1: TẠO ĐƠN (WOO)
   │  Admin tạo đơn trong WooCommerce.
   │  Trạng thái: Chờ duyệt.
@@ -75,3 +76,4 @@ BƯỚC 5: [XÁC NHẬN ĐÃ GIAO]
   │  Woo Order: Processing → Completed.
   │  Trạng thái: Đã giao.
   │  → KHÔNG ảnh hưởng kho, công nợ, kho ảo (đã cập nhật ở Bước 3).
+```
