@@ -107,3 +107,24 @@ BƯỚC 5: [XÁC NHẬN ĐÃ GIAO]
 ### Nhật ký
 
 - Ghi nhận toàn bộ giao dịch xuất kho thực tế.
+
+
+# Cập nhật giao diện Module Đơn Hàng
+
+Trước đây hệ thống gộp **Duyệt** và **Xuất kho** thành một hành động duy nhất.
+
+Hiện tại cần tách thành **2 bước nghiệp vụ riêng biệt** để phản ánh đúng quy trình vận hành thực tế:
+
+- Sale/Admin chịu trách nhiệm duyệt đơn.
+- Thủ kho chịu trách nhiệm xuất kho.
+- Shipper/Admin chịu trách nhiệm giao hàng.
+
+## Trạng thái và hành động
+
+| Trạng thái | Hành động khả dụng | Người thực hiện |
+|------------|-------------------|-----------------|
+| Chờ duyệt | `[Duyệt]` `[Hủy]` | Admin (Sale) |
+| Đã duyệt | `[Xuất kho]` `[Hủy]` | Admin / Thủ kho |
+| Đã xuất kho | `[Bắt đầu giao]` | Admin / Shipper |
+| Đang giao | `[Xác nhận đã giao]` | Admin / Shipper |
+| Đã giao | Không có hành động | - |
