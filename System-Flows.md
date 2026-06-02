@@ -78,7 +78,7 @@ BƯỚC 5: [XÁC NHẬN ĐÃ GIAO]
   │  → KHÔNG ảnh hưởng kho, công nợ, kho ảo (đã cập nhật ở Bước 3).
 ```
 
-# Điểm cập nhật dữ liệu (Đã sửa)
+# Điểm cập nhật dữ liệu
 
 | Bước | Hành động | Kho Tổng | Kho Ảo | Công nợ | Nhật ký |
 |------|-----------|-----------|---------|---------|----------|
