@@ -24,3 +24,54 @@
 - Giao hàng cho đại lý → Tăng kho ảo
 - Đại lý bán hàng → Giảm kho ảo
 - Đại lý trả hàng → Giảm kho ảo
+
+# RÀ SOÁT LẠI TOÀN BỘ LUỒNG ĐƠN HÀNG
+
+BƯỚC 1: TẠO ĐƠN (WOO)
+  │  Admin tạo đơn trong WooCommerce.
+  │  Trạng thái: Chờ duyệt.
+  │  → KHÔNG ảnh hưởng kho, công nợ, kho ảo.
+  │
+  ▼
+BƯỚC 2: [DUYỆT]
+  │  Admin xem lại đơn, chọn loại xuất (Bán hết/Ký gửi).
+  │  Admin nhấn [Duyệt].
+  │  Trạng thái: Đã duyệt (chờ xuất kho).
+  │  → KHÔNG ảnh hưởng kho, công nợ, kho ảo.
+  │
+  ▼
+BƯỚC 3: [XUẤT KHO] (QUAN TRỌNG NHẤT)
+  │  Admin/Thủ kho ra kho, kiểm tra hàng thực tế.
+  │  Đây là lúc hàng VẬT LÝ rời khỏi kho.
+  │
+  ├── [Xuất đủ]
+  │   → Trừ Kho Tổng (inventory).
+  │   → Nếu Ký gửi: Tăng Kho ảo (virtual_inventory).
+  │   → Nếu Bán hết: Tăng Công nợ (credit_ledger).
+  │   → Ghi nhật ký (inventory_log).
+  │   → Trạng thái: Đã xuất kho.
+  │
+  ├── [Xuất thiếu]
+  │   → Nhập số lượng thực tế.
+  │   → Trừ Kho Tổng số thực tế.
+  │   → Nếu Ký gửi: Tăng Kho ảo số thực tế.
+  │   → Nếu Bán hết: Tăng Công nợ số thực tế.
+  │   → Ghi nhật ký.
+  │   → Trạng thái: Đã xuất kho.
+  │
+  └── [Hủy]
+      → Trạng thái: Hủy.
+      → KHÔNG ảnh hưởng kho, công nợ, kho ảo.
+  │
+  ▼
+BƯỚC 4: [GIAO HÀNG]
+  │  Hàng đang trên đường đến đại lý.
+  │  Trạng thái: Đang giao.
+  │  → KHÔNG ảnh hưởng kho, công nợ, kho ảo (đã cập nhật ở Bước 3).
+  │
+  ▼
+BƯỚC 5: [XÁC NHẬN ĐÃ GIAO]
+  │  Đại lý đã nhận hàng.
+  │  Woo Order: Processing → Completed.
+  │  Trạng thái: Đã giao.
+  │  → KHÔNG ảnh hưởng kho, công nợ, kho ảo (đã cập nhật ở Bước 3).
