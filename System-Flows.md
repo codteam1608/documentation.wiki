@@ -147,3 +147,13 @@ Hiện tại cần tách thành **2 bước nghiệp vụ riêng biệt** để 
 | Trả Hàng | [Hủy phiếu] | ❌ | ✅ Hoàn tác tăng | ✅ Hoàn tác tăng | ❌ |
 | Đại Lý | [Thu tiền] | ❌ | ❌ | ✅ Giảm | ❌ |
 | Đại Lý | [Xác nhận đã bán] (đối soát ký gửi) | ❌ | ✅ Giảm | ✅ Tăng | ❌ |
+
+
+# Quy tắc vàng
+
+| Quy tắc | Mô tả |
+|----------|----------|
+| Kho Tổng chỉ thay đổi khi hàng vật lý di chuyển | Xuất kho (hàng rời kệ), Nhập kho (hàng về kệ), Trả hàng nhập kho (hàng về kệ). |
+| Kho Ảo chỉ thay đổi khi hàng đến/tại đại lý | Tăng khi xuất kho ký gửi. Giảm khi đại lý bán (đối soát) hoặc trả hàng. |
+| Công nợ chỉ thay đổi khi hàng đã rời kho (Bán hết) hoặc khi có thanh toán | Tăng khi xuất kho Bán hết. Giảm khi Thu tiền hoặc Trả hàng. |
+| Duyệt đơn không ảnh hưởng gì cả | Chỉ là bước xác nhận hành chính, chưa có tác động vật lý. |
