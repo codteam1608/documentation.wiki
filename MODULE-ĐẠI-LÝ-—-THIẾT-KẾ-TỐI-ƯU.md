@@ -42,6 +42,18 @@
 - Không có nút [Xem] thừa thãi.
 
 ---
+## Chi Tiết
+
+| Thông tin | Danh sách | Trang chi tiết |
+|-----------|-----------|----------------|
+| Tên, SĐT | ✅ | ✅ |
+| Công nợ, Hạn mức | ✅ | ✅ |
+| Cảnh báo (Quá hạn, Sắp đến hạn, Gần hết HM) | ✅ | ✅ |
+| Trạng thái (Hoạt động, Chặn, Chưa kích hoạt) | ✅ | ✅ |
+| Có hàng gửi (số lượng, giá trị) | ❌ | ✅ Tab Hàng đang gửi |
+| Số đơn hàng, tỉ lệ hủy | ❌ | ✅ Tab Đơn hàng |
+| Lịch sử giao dịch | ❌ | ✅ Tab Tổng quan |
+| Lý do chặn, lý do cảnh báo | ❌ | ✅ Cột phải |
 
 ## 2. Trang chi tiết đại lý — Trạng thái Hoạt động + Có hàng gửi
 
@@ -283,3 +295,4 @@
 | Hoạt động | Gửi hàng, Thu tiền, Nhận trả hàng |
 | Quá hạn | Gửi hàng (có cảnh báo), Thu tiền, Nhận trả hàng |
 | Bị chặn | Thu tiền, Nhận trả hàng. Ẩn Gửi hàng |
+
