@@ -41,7 +41,7 @@
 - Nhấn vào tên đại lý → Vào trang chi tiết.
 - Không có nút [Xem] thừa thãi.
 
----
+
 ## Chi Tiết
 
 | Thông tin | Danh sách | Trang chi tiết |
@@ -54,6 +54,104 @@
 | Số đơn hàng, tỉ lệ hủy | ❌ | ✅ Tab Đơn hàng |
 | Lịch sử giao dịch | ❌ | ✅ Tab Tổng quan |
 | Lý do chặn, lý do cảnh báo | ❌ | ✅ Cột phải |
+
+## 2. Due Date được tạo ra như thế nào?
+
+| Nghiệp vụ | Cách tạo Due Date |
+|-----------|-------------------|
+| Xuất kho (Bán hết) | Khi Admin nhấn **[Xuất kho]**, hệ thống tự động gán `due_date = TODAY + DEFAULT_CREDIT_DAYS`. |
+| Chốt sổ ký gửi | Khi Admin nhấn **[Chốt sổ]**, hệ thống tự động gán `due_date = TODAY + DEFAULT_CREDIT_DAYS`. |
+| Thu tiền | Không có Due Date (đây là giao dịch giảm nợ). |
+| Trả hàng | Không có Due Date (đây là giao dịch giảm nợ). |
+
+---
+
+## 3. Cấu hình DEFAULT_CREDIT_DAYS
+
+Đây là một tham số hệ thống, được cấu hình trong Settings, không phải trong code cứng.
+
+| Tham số | Giá trị mặc định | Ý nghĩa |
+|----------|----------|----------|
+| DEFAULT_CREDIT_DAYS | 30 | Số ngày mặc định mà đại lý được phép nợ sau khi nhận hàng. |
+
+Admin có thể thay đổi con số này trong Settings. Ví dụ: nếu muốn tất cả đại lý được nợ 45 ngày, họ đổi thành 45.
+
+Mở rộng sau MVP: Mỗi đại lý có thể có `credit_days` riêng, ghi đè giá trị mặc định. Nhưng với MVP, một con số chung là đủ.
+
+---
+
+## 4. Logic xác định cảnh báo
+
+```text
+Với mỗi đại lý:
+  │
+  ├── Lấy tất cả khoản nợ chưa thanh toán
+  │   (type = export/settlement, chưa được bù đắp hoàn toàn
+  │    bởi payment/return)
+  │
+  ├── Nếu có khoản nào có due_date < TODAY:
+  │   → Trạng thái = 🔴 Quá hạn
+  │
+  ├── Nếu không có khoản quá hạn,
+  │   nhưng có khoản có due_date ≤ TODAY + 7:
+  │   → Trạng thái = 🟡 Cần chú ý (Sắp đến hạn)
+  │
+  ├── Nếu không có khoản nào sắp đến hạn,
+  │   nhưng current_credit / credit_limit > 0.9:
+  │   → Trạng thái = 🟡 Cần chú ý (Gần hết hạn mức)
+  │
+  └── Nếu không có điều kiện nào ở trên:
+      → Trạng thái = 🟢 Hoạt động
+```
+
+---
+
+## 5. Cấu hình trong Settings
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│  SETTINGS → TÀI CHÍNH                                        │
+│                                                              │
+│  Thời hạn thanh toán mặc định                                │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │ [30] ngày                                              │  │
+│  │                                                        │  │
+│  │ Số ngày đại lý được phép nợ sau khi nhận hàng.         │  │
+│  │ Hết thời gian này, khoản nợ sẽ được cảnh báo "Quá hạn".│  │
+│  └────────────────────────────────────────────────────────┘  │
+│                                                              │
+│  Cảnh báo sắp đến hạn                                        │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │ [7] ngày trước khi đến hạn                             │  │
+│  │                                                        │  │
+│  │ Khoản nợ sắp đến hạn trong khoảng thời gian này        │  │
+│  │ sẽ được cảnh báo "Sắp đến hạn".                        │  │
+│  └────────────────────────────────────────────────────────┘  │
+│                                                              │
+│  Ngưỡng cảnh báo hạn mức                                    │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │ [90]%                                                  │  │
+│  │                                                        │  │
+│  │ Khi đại lý sử dụng vượt ngưỡng này,                    │  │
+│  │ sẽ được cảnh báo "Gần hết hạn mức".                    │  │
+│  └────────────────────────────────────────────────────────┘  │
+│                                                              │
+│  [Lưu thay đổi]                                             │
+└──────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Tổng kết
+
+| Thành phần | Nguồn dữ liệu |
+|------------|---------------|
+| Ngày đến hạn (Due Date) | `credit_ledger.due_date` — tự động gán khi xuất kho hoặc chốt sổ. |
+| Số ngày mặc định | `Settings → DEFAULT_CREDIT_DAYS` (mặc định: 30). |
+| Số ngày cảnh báo sắp đến hạn | `Settings → WARNING_DAYS` (mặc định: 7). |
+| Ngưỡng cảnh báo hạn mức | `Settings → CREDIT_LIMIT_WARNING_THRESHOLD` (mặc định: 90%). |
+| Hạn mức từng đại lý | `agent_meta.credit_limit` — cấu hình khi thêm/sửa đại lý. |
+---
 
 ## 2. Trang chi tiết đại lý — Trạng thái Hoạt động + Có hàng gửi
 
