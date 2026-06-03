@@ -297,17 +297,21 @@ Với mỗi đại lý:
 │                                              [Hủy]                    [Lưu]              │
 │                                                                                          │
 └──────────────────────────────────────────────────────────────────────────────────────────┘
+
 # Menu chính (cập nhật)
+
 📊 Dashboard
 👤 Đại Lý
 📒 Sổ Nợ
 📦 Đơn Hàng
 🏭 Kho Hàng
-🔄 Trả Hàng
+   ├── 📦 Tồn kho
+   ├── ➕ Nhập kho
+   ├── 🔄 Trả hàng
+   └── 📋 Biến động
 ⚙️ Cài đặt
-   ├── Tài chính (DEFAULT_CREDIT_DAYS, WARNING_DAYS, CREDIT_LIMIT_THRESHOLD)
-   ├── Triết khấu (Discount Management UI)
-   └── ...
+   ├── Tài chính
+   └── Triết khấu
 
 ```
 ---
