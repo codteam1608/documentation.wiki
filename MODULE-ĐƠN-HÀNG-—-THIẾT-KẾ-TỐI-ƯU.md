@@ -256,6 +256,7 @@
 │                                                                  │
 └──────────────────────────────────────────────────────────────────┘
 
+```
 ## TỔNG KẾT MODULE ĐƠN HÀNG
 
 | Thành phần | Mô tả |
@@ -265,6 +266,3 @@
 | Luồng trạng thái | Chờ duyệt → Đã duyệt → Đã xuất kho → Đang giao → Đã giao. |
 | Popup | Xuất kho (FEFO tự động), Xuất thiếu, Hủy đơn, Kết quả. |
 | Nguyên tắc quan trọng | Kho và Công nợ chỉ cập nhật khi Admin nhấn **[Xuất kho]** — thời điểm hàng thực sự rời kho. |
-
-```
-
