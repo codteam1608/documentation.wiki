@@ -1,3 +1,4 @@
+```
 -- ============================================================
 -- WMS PLUGIN — DATABASE SCHEMA
 -- Plugin: wp_wms_* (Warehouse Management System)
@@ -637,3 +638,4 @@ SET FOREIGN_KEY_CHECKS = 1;
 --   + wp_wms_notifications (thông báo nội bộ)
 --   + wp_wms_wc_sync_log (log đồng bộ WooCommerce)
 -- ============================================================
+```
