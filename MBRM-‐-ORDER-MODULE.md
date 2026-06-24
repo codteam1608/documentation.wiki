@@ -1,21 +1,20 @@
 MASTER BUSINESS RULE MATRIX
 
 ```
-Rule ID | Business Rule | Trigger | Condition | State Before | State After | Inventory | Virtual Inventory | Credit | Event
--- | -- | -- | -- | -- | -- | -- | -- | -- | --
-ORD-001 | Tạo đơn hàng | Tạo đơn | Đại lý tồn tại, không bị chặn | - | Chờ duyệt | - | - | - | OrderCreated
-ORD-002 | Sửa đơn hàng | Nhấn Sửa | Chờ duyệt hoặc Đã duyệt | Chờ duyệt / Đã duyệt | Không đổi | - | - | - | OrderUpdated
-ORD-003 | Duyệt đơn | Nhấn Duyệt | Trạng thái = Chờ duyệt | Chờ duyệt | Đã duyệt | - | - | - | OrderApproved
-ORD-004 | Hủy đơn | Nhấn Hủy | Chưa xuất kho | Chờ duyệt / Đã duyệt | Đã hủy | - | - | - | OrderCancelled
-ORD-005 | Xuất kho bán hết | Xuất kho | Xuất đủ hàng | Đã duyệt | Đã xuất kho | ↓ | - | ↑ | InventoryExported
-ORD-006 | Xuất kho ký gửi | Xuất kho | Xuất đủ hàng | Đã duyệt | Đã xuất kho | ↓ | ↑ | - | InventoryExported
-ORD-007 | Xuất kho bán hết thiếu | Xuất kho | Xuất thiếu | Đã duyệt | Đã xuất kho | ↓ thực tế | - | ↑ thực tế | InventoryPartiallyExported
-ORD-008 | Xuất kho ký gửi thiếu | Xuất kho | Xuất thiếu | Đã duyệt | Đã xuất kho | ↓ thực tế | ↑ thực tế | - | InventoryPartiallyExported
-ORD-009 | Hoàn thành đơn | Hoàn thành | Đã xuất kho | Đã xuất kho | Hoàn thành | - | - | - | OrderCompleted
-ORD-010 | In phiếu giao | In phiếu | Đã xuất kho | Không đổi | Không đổi | - | - | - | DeliveryNotePrinted
-ORD-011 | In đơn hàng | In đơn | Hoàn thành | Không đổi | Không đổi | - | - | - | OrderPrinted
-ORD-012 | Tạo đơn tương tự | Tạo lại đơn | Hoàn thành | Hoàn thành | Đơn mới = Chờ duyệt | - | - | - | OrderDuplicated
-ORD-013 | Kiểm tra hạn mức | Xuất kho bán hết | Debt + Order ≤ Limit | Đã duyệt | Đã xuất kho | ↓ | - | ↑ | CreditCreated
-ORD-014 | Vượt hạn mức | Xuất kho bán hết | Debt + Order > Limit | Đã duyệt | Chờ xác nhận | - | - | - | CreditLimitExceeded
-ORD-015 | Đại lý bị chặn | Tạo đơn / Duyệt | Agent = Blocked | Bất kỳ | Từ chối | - | - | - | AgentBlockedRejected
+| Rule ID | Action | State Before | State After | Inventory | Virtual Inventory | Credit Ledger | Event |
+|----------|----------|-------------|-------------|------------|------------------|---------------|--------|
+| ORD-001 | Tạo đơn hàng | - | Chờ duyệt | - | - | - | OrderCreated |
+| ORD-002 | Sửa đơn hàng | Chờ duyệt | Chờ duyệt | - | - | - | OrderUpdated |
+| ORD-003 | Sửa đơn hàng | Đã duyệt | Đã duyệt | - | - | - | OrderUpdated |
+| ORD-004 | Duyệt đơn | Chờ duyệt | Đã duyệt | - | - | - | OrderApproved |
+| ORD-005 | Hủy đơn | Chờ duyệt | Đã hủy | - | - | - | OrderCancelled |
+| ORD-006 | Hủy đơn | Đã duyệt | Đã hủy | - | - | - | OrderCancelled |
+| ORD-007 | Xuất kho (Bán hết) | Đã duyệt | Đã xuất kho | Giảm | - | Tăng | InventoryExported |
+| ORD-008 | Xuất kho (Ký gửi) | Đã duyệt | Đã xuất kho | Giảm | Tăng | - | InventoryExported |
+| ORD-009 | Xuất kho thiếu (Bán hết) | Đã duyệt | Đã xuất kho | Giảm thực tế | - | Tăng thực tế | InventoryPartiallyExported |
+| ORD-010 | Xuất kho thiếu (Ký gửi) | Đã duyệt | Đã xuất kho | Giảm thực tế | Tăng thực tế | - | InventoryPartiallyExported |
+| ORD-011 | Hoàn thành đơn | Đã xuất kho | Hoàn thành | - | - | - | OrderCompleted |
+| ORD-012 | In phiếu giao hàng | Đã xuất kho | Đã xuất kho | - | - | - | DeliveryNotePrinted |
+| ORD-013 | In đơn hàng | Hoàn thành | Hoàn thành | - | - | - | OrderPrinted |
+| ORD-014 | Tạo đơn tương tự | Hoàn thành | Hoàn thành | - | - | - | OrderDuplicated |
 ```
