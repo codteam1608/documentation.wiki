@@ -1,9 +1,6 @@
 MASTER BUSINESS RULE MATRIX
 
 ```
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
 Rule ID | Business Rule | Trigger | Condition | State Before | State After | Inventory | Virtual Inventory | Credit | Event
 -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 ORD-001 | Tạo đơn hàng | Tạo đơn | Đại lý tồn tại, không bị chặn | - | Chờ duyệt | - | - | - | OrderCreated
@@ -21,8 +18,4 @@ ORD-012 | Tạo đơn tương tự | Tạo lại đơn | Hoàn thành | Hoàn th
 ORD-013 | Kiểm tra hạn mức | Xuất kho bán hết | Debt + Order ≤ Limit | Đã duyệt | Đã xuất kho | ↓ | - | ↑ | CreditCreated
 ORD-014 | Vượt hạn mức | Xuất kho bán hết | Debt + Order > Limit | Đã duyệt | Chờ xác nhận | - | - | - | CreditLimitExceeded
 ORD-015 | Đại lý bị chặn | Tạo đơn / Duyệt | Agent = Blocked | Bất kỳ | Từ chối | - | - | - | AgentBlockedRejected
-
-</body></html><!--EndFragment-->
-</body>
-</html>
 ```
