@@ -1,6 +1,6 @@
 MASTER BUSINESS RULE MATRIX
 
-```
+
 | Rule ID | Action | State Before | State After | Inventory | Virtual Inventory | Credit Ledger | Event |
 |----------|----------|-------------|-------------|------------|------------------|---------------|--------|
 | ORD-001 | Tạo đơn hàng | - | Chờ duyệt | - | - | - | OrderCreated |
@@ -17,4 +17,3 @@ MASTER BUSINESS RULE MATRIX
 | ORD-012 | In phiếu giao hàng | Đã xuất kho | Đã xuất kho | - | - | - | DeliveryNotePrinted |
 | ORD-013 | In đơn hàng | Hoàn thành | Hoàn thành | - | - | - | OrderPrinted |
 | ORD-014 | Tạo đơn tương tự | Hoàn thành | Hoàn thành | - | - | - | OrderDuplicated |
-```
