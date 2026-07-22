@@ -1,5 +1,7 @@
+# Yêu cầu bắt buộc dự án
+
 ```
-Hạ tầng của khách hàng
+# Hạ tầng của khách hàng
 │
 ├── Máy chủ vật lý
 │     ├── Có thể chạy trực tiếp hệ điều hành
