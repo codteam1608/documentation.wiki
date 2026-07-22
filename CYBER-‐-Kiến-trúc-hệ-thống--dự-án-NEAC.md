@@ -1,5 +1,17 @@
-# Yêu cầu bắt buộc dự án
-
+# Yêu cầu dự án
+```
+| Mã | Yêu cầu | Mức độ |
+|---|---|---|
+| REQ-01 | Quét lỗ hổng mạng | Bắt buộc |
+| REQ-02 | Quét lỗ hổng máy chủ | Bắt buộc |
+| REQ-03 | Quét ứng dụng web theo OWASP | Bắt buộc |
+| REQ-04 | Cập nhật cơ sở dữ liệu lỗ hổng | Bắt buộc |
+| REQ-05 | Mapping CVE, CVSS, NVD | Bắt buộc |
+| REQ-06 | Xuất báo cáo PDF và Excel | Bắt buộc |
+| REQ-07 | Cài đặt trên hạ tầng của Trung tâm | Bắt buộc |
+| REQ-08 | Bản quyền tối thiểu 50 máy chủ trong 2 năm | Bắt buộc |
+| REQ-09 | Đào tạo, hỗ trợ và cập nhật | Bắt buộc |
+```
 # Kiến trúc hạ tầng
 ```
 Hạ tầng của khách hàng
