@@ -1,5 +1,4 @@
 # Yêu cầu dự án
-```
 | Mã | Yêu cầu | Mức độ |
 |---|---|---|
 | REQ-01 | Quét lỗ hổng mạng | Bắt buộc |
@@ -11,7 +10,7 @@
 | REQ-07 | Cài đặt trên hạ tầng của Trung tâm | Bắt buộc |
 | REQ-08 | Bản quyền tối thiểu 50 máy chủ trong 2 năm | Bắt buộc |
 | REQ-09 | Đào tạo, hỗ trợ và cập nhật | Bắt buộc |
-```
+
 # Kiến trúc hạ tầng
 ```
 Hạ tầng của khách hàng
