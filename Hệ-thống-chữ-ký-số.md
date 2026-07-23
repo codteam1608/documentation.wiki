@@ -1,4 +1,3 @@
-```markdown
 # 1. Khái niệm chữ ký số
 
 **Chữ ký số** là một loại **chữ ký điện tử** được tạo bằng kỹ thuật mật mã khóa bất đối xứng, bao gồm:
@@ -20,7 +19,7 @@ Chữ ký số bảo đảm ba thuộc tính chính:
 >
 > Chữ ký số không có chức năng mặc định là giữ bí mật nội dung.  
 > Việc bảo mật nội dung cần sử dụng thêm cơ chế mã hóa.
-```
+
 
 
 ## Luồng cấp chứng thư số
