@@ -31,6 +31,17 @@ Giao dịch điện tử
         ├── Chữ ký số công cộng
         ├── Chữ ký số chuyên dùng
         └── Chữ ký số chuyên dùng công vụ
+
+CHỮ KÝ ĐIỆN TỬ
+│
+├── Chữ ký điện tử thông thường/đơn giản
+│   └── Click đồng ý, ký bằng chuột, ảnh chữ ký, nhập tên...
+│
+├── Chữ ký điện tử chuyên dùng
+│   └── Do một tổ chức tạo lập và sử dụng cho hoạt động riêng
+│
+└── Chữ ký số
+    └── Dùng Private Key + Public Key + Chứng thư số
 ```
 
 ### Ghi nhớ ngắn gọn
