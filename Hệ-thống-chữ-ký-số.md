@@ -21,6 +21,7 @@ Chữ ký số bảo đảm ba thuộc tính chính:
 > Việc bảo mật nội dung cần sử dụng thêm cơ chế mã hóa.
 
 
+
 ## Luồng cấp chứng thư số
 
 ```text
