@@ -204,38 +204,189 @@ Chữ ký số
 
 ## 5. Cách ghi nhớ nhanh
 
-> **RA duyệt hồ sơ — CA cấp chứng thư — HSM giữ khóa — Private Key dùng để ký — Public Key dùng để kiểm tra — Chứng thư số xác nhận khóa thuộc về ai.**
+> **RA duyệt người — CA cấp chứng thư — HSM giữ khóa — Private Key để ký — Public Key để kiểm tra — Chứng thư số xác nhận khóa thuộc về ai.**
 
 ```text
-RA
-└── Duyệt người và hồ sơ
-
-CA
-└── Cấp và quản lý chứng thư số
-
-HSM
-└── Sinh, giữ và sử dụng khóa bí mật
-
-Private Key
-└── Dùng để tạo chữ ký số
-
-Public Key
-└── Dùng để kiểm tra chữ ký số
-
-Chứng thư số
-└── Xác nhận Public Key thuộc về ai
-
-CRL/OCSP
-└── Kiểm tra trạng thái chứng thư số
-
-Gateway/Ứng dụng ký
-└── Tiếp nhận và điều phối yêu cầu ký
-
-Audit Log
-└── Lưu lại lịch sử hoạt động
+RA              → Duyệt người và hồ sơ
+CA              → Cấp chứng thư số
+HSM             → Giữ và sử dụng khóa bí mật
+Private Key     → Dùng để ký
+Public Key      → Dùng để kiểm tra
+Chứng thư số    → Xác nhận Public Key thuộc về ai
+CRL/OCSP        → Kiểm tra trạng thái chứng thư
+Gateway         → Tiếp nhận và điều phối yêu cầu ký
 ```
 
-### Câu ghi nhớ ngắn nhất
+---
+
+### 6.2. Các bước thực hiện
+
+1. Nhân viên gửi yêu cầu đăng ký trên Portal.
+2. Portal tiếp nhận yêu cầu.
+3. RA kiểm tra danh tính, hồ sơ và quyền đăng ký.
+4. RA phê duyệt yêu cầu.
+5. HSM sinh cặp khóa gồm Private Key và Public Key.
+6. Private Key được lưu giữ trong HSM.
+7. Public Key cùng thông tin định danh được gửi đến CA.
+8. CA phát hành chứng thư số.
+9. Chứng thư số được gắn với tài khoản người dùng.
+
+### 6.3. Dạng ghi nhớ
+
+```text
+Nhân viên đăng ký
+        ↓
+Portal tiếp nhận
+        ↓
+RA xác minh và phê duyệt
+        ↓
+HSM sinh cặp khóa
+        ↓
+Private Key lưu trong HSM
+        ↓
+Public Key gửi đến CA
+        ↓
+CA phát hành chứng thư số
+        ↓
+Gắn chứng thư với tài khoản người dùng
+```
+
+> **Lưu ý:** Trình tự thực tế có thể thay đổi tùy theo kiến trúc và cách triển khai của từng hệ thống.
+
+---
+
+### 7.2. Các bước thực hiện
+
+1. Người dùng chọn tài liệu cần ký.
+2. Hệ thống xác thực người dùng.
+3. Hệ thống kiểm tra quyền và thẩm quyền ký.
+4. Hệ thống tạo giá trị Hash của tài liệu.
+5. HSM sử dụng Private Key của người dùng để ký lên giá trị Hash.
+6. Kết quả mật mã được tạo ra chính là chữ ký số.
+7. Chữ ký số và chứng thư số được gắn vào tài liệu.
+8. Hệ thống lưu tài liệu đã ký.
+9. Hệ thống ghi nhận thông tin vào Audit Log.
+
+### 7.3. Dạng ghi nhớ
+
+```text
+Tài liệu
+   ↓
+Tạo Hash
+   ↓
+Private Key ký lên Hash
+   ↓
+Tạo chữ ký số
+   ↓
+Gắn chữ ký và chứng thư vào tài liệu
+   ↓
+Lưu kết quả và Audit Log
+```
+
+---
+
+## 8. Phân biệt chữ ký số và hệ thống chữ ký số
+
+### 8.1. Chữ ký số
+
+**Chữ ký số** là kết quả mật mã được tạo ra khi Private Key ký lên dữ liệu hoặc giá trị Hash của dữ liệu.
+
+```text
+Tài liệu
+   ↓
+Tạo Hash
+   ↓
+Private Key ký lên Hash
+   ↓
+Chữ ký số
+```
+
+Có thể biểu diễn đơn giản:
+
+```text
+Chữ ký số = Sign(Private Key, Hash của dữ liệu)
+```
+
+### 8.2. Hệ thống chữ ký số
+
+**Hệ thống chữ ký số** là toàn bộ giải pháp kỹ thuật và nghiệp vụ phục vụ việc:
+
+- Đăng ký sử dụng chữ ký số.
+- Xác minh người dùng.
+- Phê duyệt hồ sơ.
+- Sinh và quản lý cặp khóa.
+- Phát hành chứng thư số.
+- Tạo chữ ký số.
+- Kiểm tra chữ ký số.
+- Kiểm tra trạng thái chứng thư.
+- Quản lý người dùng và phân quyền.
+- Lưu lịch sử hoạt động.
+
+Một hệ thống chữ ký số có thể bao gồm:
+
+```text
+HỆ THỐNG CHỮ KÝ SỐ
+├── Portal
+├── Panel quản trị
+├── RA
+├── CA
+├── HSM
+├── Gateway ký số
+├── Ứng dụng ký
+├── CRL/OCSP
+├── Quản lý người dùng và phân quyền
+└── Audit Log
+```
+
+### 8.3. Bảng so sánh
+
+| Tiêu chí | Chữ ký số | Hệ thống chữ ký số |
+|---|---|---|
+| Bản chất | Kết quả mật mã | Giải pháp tổng thể |
+| Phạm vi | Được tạo ra trong một lần ký | Bao gồm nhiều thành phần và quy trình |
+| Thành phần | Dữ liệu chữ ký được tạo bằng Private Key | Portal, RA, CA, HSM, Gateway, ứng dụng ký |
+| Mục đích | Xác thực và bảo vệ tính toàn vẹn của dữ liệu | Quản lý toàn bộ việc cấp và sử dụng chữ ký số |
+| Ví dụ | Chữ ký được gắn trong tài liệu PDF | LotusCA, Portal, Panel, HSM, Gateway |
+
+---
+
+## 9. Quan hệ giữa danh tính, khóa và chứng thư số
+
+```text
+Danh tính người dùng
+        +
+Public Key
+        ↓
+Chứng thư số
+```
+
+Chứng thư số giúp trả lời câu hỏi:
+
+> **Public Key này thuộc về ai?**
+
+---
+
+## 10. Quan hệ giữa tài liệu, Private Key và chữ ký số
+
+```text
+Tài liệu
+   ↓
+Tạo Hash
+   ↓
+Hash của tài liệu
+        +
+Private Key
+        ↓
+Chữ ký số
+```
+
+---
+
+## 11. Nội dung quan trọng nhất
+
+> **Hệ thống chữ ký số** là tên gọi tổng thể của giải pháp kỹ thuật và nghiệp vụ phục vụ việc cấp, quản lý, sử dụng và kiểm tra chữ ký số.
+
+> **Chữ ký số** là kết quả mật mã được tạo ra khi Private Key ký lên dữ liệu hoặc giá trị Hash của dữ liệu.
 
 ```text
 RA duyệt người
