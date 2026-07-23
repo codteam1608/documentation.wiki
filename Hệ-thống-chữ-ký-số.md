@@ -13,7 +13,7 @@ Chữ ký số bảo đảm ba thuộc tính chính:
 |---|---|
 | **Xác thực người ký** | Xác định cá nhân hoặc tổ chức thực hiện ký |
 | **Toàn vẹn dữ liệu** | Phát hiện nội dung bị thay đổi sau khi ký |
-| **Chống chối bỏ** | Người ký khó phủ nhận việc đã thực hiện ký |
+| **Chống chối bỏ** | Người ký không phủ nhận việc đã thực hiện ký |
 
 > **Lưu ý**
 >
