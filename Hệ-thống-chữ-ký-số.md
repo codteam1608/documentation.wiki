@@ -20,6 +20,7 @@ Chữ ký số bảo đảm ba thuộc tính chính:
 > Chữ ký số không có chức năng mặc định là giữ bí mật nội dung.  
 > Việc bảo mật nội dung cần sử dụng thêm cơ chế mã hóa.
 
+## 2. Phân loại chữ ký điện tử ```text Giao dịch điện tử └── Chữ ký điện tử ├── Chữ ký điện tử đơn giản ├── Chữ ký điện tử chuyên dùng └── Chữ ký số ├── Chữ ký số công cộng ├── Chữ ký số chuyên dùng └── Chữ ký số chuyên dùng công vụ ``` Có thể ghi nhớ ngắn gọn: ```text Chữ ký điện tử └── Chữ ký số ``` **Chữ ký điện tử** là khái niệm tổng quát. **Chữ ký số** là một loại chữ ký điện tử sử dụng mật mã khóa bất đối xứng. ---
 
 
 ## Luồng cấp chứng thư số
