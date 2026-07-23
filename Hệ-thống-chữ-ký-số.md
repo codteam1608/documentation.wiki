@@ -1,18 +1,27 @@
-## Khái niệm chữ ký số
+```markdown
+# 1. Khái niệm chữ ký số
 
-Chữ ký số là một loại chữ ký điện tử được tạo bằng kỹ thuật mật mã khóa bất đối xứng, bao gồm:
+**Chữ ký số** là một loại **chữ ký điện tử** được tạo bằng kỹ thuật mật mã khóa bất đối xứng, bao gồm:
 
-Khóa bí mật — Private Key: dùng để tạo chữ ký.
-Khóa công khai — Public Key: dùng để kiểm tra chữ ký.
+- **Khóa bí mật — Private Key:** dùng để tạo chữ ký.
+- **Khóa công khai — Public Key:** dùng để kiểm tra chữ ký.
+
+## Các thuộc tính chính
 
 Chữ ký số bảo đảm ba thuộc tính chính:
 
-Xác thực người ký: xác định người hoặc tổ chức thực hiện ký.
-Toàn vẹn dữ liệu: phát hiện nội dung bị thay đổi sau khi ký.
-Chống chối bỏ: người ký khó phủ nhận việc đã thực hiện ký.
+| Thuộc tính | Ý nghĩa |
+|---|---|
+| **Xác thực người ký** | Xác định cá nhân hoặc tổ chức thực hiện ký |
+| **Toàn vẹn dữ liệu** | Phát hiện nội dung bị thay đổi sau khi ký |
+| **Chống chối bỏ** | Người ký khó phủ nhận việc đã thực hiện ký |
 
-Chữ ký số không có chức năng mặc định là giữ bí mật nội dung.
-Việc bảo mật nội dung cần sử dụng thêm cơ chế mã hóa.
+> **Lưu ý**
+>
+> Chữ ký số không có chức năng mặc định là giữ bí mật nội dung.  
+> Việc bảo mật nội dung cần sử dụng thêm cơ chế mã hóa.
+```
+
 
 ## Luồng cấp chứng thư số
 
