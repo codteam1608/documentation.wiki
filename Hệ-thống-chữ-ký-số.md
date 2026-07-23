@@ -25,11 +25,9 @@ Chữ ký số bảo đảm ba thuộc tính chính:
 ```text
 Giao dịch điện tử
 └── Chữ ký điện tử
-    ├── Chữ ký điện tử đơn giản
-    ├── Chữ ký điện tử chuyên dùng
+    ├── Chữ ký điện tử chuyên dùng đảm bảo an toàn
     └── Chữ ký số
         ├── Chữ ký số công cộng
-        ├── Chữ ký số chuyên dùng
         └── Chữ ký số chuyên dùng công vụ
 
 CHỮ KÝ ĐIỆN TỬ
