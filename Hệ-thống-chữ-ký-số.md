@@ -403,3 +403,7 @@ Private Key để ký
 Public Key để kiểm tra
 Chứng thư số xác nhận khóa thuộc về ai
 ```
+
+```
+## PVcomBank - Hệ thống chữ ký điện tử chuyên dùng sử dụng công nghệ chữ ký số và hạ tầng PKI tập trung.
+```
